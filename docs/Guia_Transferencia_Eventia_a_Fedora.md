@@ -4,6 +4,8 @@
 > **Objetivo:** compilar, ejecutar y mantener el proyecto en Fedora sin depender de Visual Studio.
 > **Alcance:** esta guía **no modifica el código**. Describe paso a paso qué instalar, qué archivos crear y qué pequeños parches aplicar cuando decidas hacer el port.
 > **Probado conceptualmente con:** Fedora 41, 42 y 43 (x86_64). Los comandos aplican a Fedora 39+.
+>
+> **Guía hermana:** si usas Arch Linux, existe una guía equivalente en [`Guia_Transferencia_Eventia_a_Arch.md`](Guia_Transferencia_Eventia_a_Arch.md). Los parches de código de la Fase 4 son **idénticos** en cualquier Linux; si cambias uno, actualiza el otro.
 
 ---
 
@@ -842,7 +844,7 @@ La respuesta debe contener **`Educación`**, no `EducaciÃ³n` ni `Educaci?n`.
 | `[unixODBC][Driver Manager]Data source name not found` | Nombre del driver mal escrito | Usa exactamente `ODBC Driver 18 for SQL Server` |
 | `SSL Provider: certificate verify failed` | Certificado autofirmado | Añade `TrustServerCertificate=yes` a la cadena |
 | `Login failed for user 'sa'` | Contraseña distinta, autenticación solo Windows | Revisa la contraseña; habilita *Mixed Mode* en SQL Server |
-| `TCP Provider: Error code 35` / `Connection refused` | SQL Server no escucha o firewall | `podman ps`, `podman logs eventia-sql`, `ss -lntp | grep 1433`, `firewall-cmd` |
+| `TCP Provider: Error code 35` / `Connection refused` | SQL Server no escucha o firewall | `podman ps`, `podman logs eventia-sql`, `ss -lntp \| grep 1433`, `firewall-cmd` |
 | `Invalid object name 'Eventos'` | Base vacía | Carga `Eventia_DB.sql` en `Eventia_DB` |
 | Acentos como `Ã³` | Conversión UTF-8/UTF-16 incorrecta | Aplica el parche de `SqlUtf8.h`; comprueba que usas `CadenaODBC` |
 | `static assertion failed: CaracterODBC debe medir lo mismo que SQLWCHAR` | `SQL_WCHART_CONVERT` definido | No definas esa macro; si tu distro la define, ajusta `CaracterODBC` a `wchar_t` |
@@ -880,15 +882,22 @@ Si `isql` no está instalado: `sudo dnf install unixODBC`.
 sudo dnf install -y freetds freetds-devel unixODBC
 ```
 
-Añade a `/etc/odbcinst.ini`:
+Localiza la ruta real de la librería (Fedora 43+ la movió a `/usr/lib64/odbc/`):
+
+```bash
+rpm -ql freetds | grep tdsodbc
+```
+
+Añade a `/etc/odbcinst.ini` usando la ruta que devolvió el comando:
 
 ```ini
 [FreeTDS]
 Description=FreeTDS ODBC driver
-Driver=/usr/lib64/libtdsodbc.so
-Setup=/usr/lib64/libtdsS.so
+Driver=/usr/lib64/odbc/libtdsodbc.so
 UsageCount=1
 ```
+
+> En versiones anteriores de Fedora la ruta es `/usr/lib64/libtdsodbc.so`. El paquete `freetds` no incluye `libtdsS.so`; si tu versión lo trae (`rpm -ql freetds | grep tdsS`), puedes añadir `Setup=/usr/lib64/libtdsS.so`.
 
 Cadena de conexión:
 
