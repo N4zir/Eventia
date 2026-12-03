@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventia | Eventos y congresos sin caos</title>
+  <meta name="description" content="Organizamos eventos y congresos: programa, ponentes, inscripciones y certificados en un solo lugar.">
+  <meta name="theme-color" content="#0e1012">
+  <link rel="icon" type="image/png" href="img/mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a href="#inicio" class="logo" aria-label="Eventia, inicio"><img src="img/logo.png" alt="Eventia"></a>
+  <nav id="nav" aria-label="Secciones">
+    <a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a><a href="#faq">Preguntas</a>
+  </nav>
+  <a class="btn btn-sm" href="#contacto">Cotizar mi evento</a>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <span class="pill"><i></i>Eventos, congresos y charlas en un solo lugar</span>
+    <h1>Congresos y eventos<br><span>sin caos, con claridad.</span></h1>
+    <p class="lead">Armamos el programa, reunimos a los ponentes, controlamos los cupos y entregamos los certificados. Tú te dedicas a recibir a tus invitados.</p>
+    <div class="cta">
+      <a class="btn" href="#contacto">Cotizar mi evento</a>
+      <a class="btn btn-ghost" href="#servicios">Ver qué hacemos</a>
+    </div>
+    <small class="free">La cotización no tiene costo.</small>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar"><img src="img/mark.png" alt=""><b>Congreso de Innovación</b><span>Programa del día</span></div>
+      <div class="mock-grid">
+        <ul class="mock-side"><li class="on">Programa</li><li>Ponentes</li><li>Inscripciones</li><li>Certificados</li></ul>
+        <div class="mock-main">
+          <div class="mock-kpis"><div><small>Charlas</small><b>12</b></div><div><small>Inscritos</small><b>480</b></div><div><small>Cupos libres</small><b>95</b></div></div>
+          <div class="mock-rows">
+            <div><b>09:00 · Inauguración</b><em>Sala A</em><i style="--w:92%"></i></div>
+            <div><b>10:30 · IA aplicada a eventos</b><em>Sala B</em><i style="--w:78%"></i></div>
+            <div><b>12:00 · Experiencia del asistente</b><em>Sala A</em><i style="--w:55%"></i></div>
+            <div><b>15:00 · Cierre y certificados</b><em>Sala A</em><i style="--w:34%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="servicios">
+    <div class="wrap">
+      <h2>Todo lo que un evento necesita, coordinado por un solo equipo</h2>
+      <p class="sec-lead">Trabajamos con congresos académicos, ferias, jornadas empresariales y charlas abiertas, desde 30 hasta miles de asistentes.</p>
+      <div class="services">
+        <article><i class="ic">▦</i><h3>Programa y charlas</h3><p>Horarios sin cruces, salas asignadas y cupo definido para cada charla.</p></article>
+        <article><i class="ic">◉</i><h3>Ponentes</h3><p>Invitamos, confirmamos y coordinamos a tus ponentes hasta el día del evento.</p></article>
+        <article><i class="ic">✎</i><h3>Inscripciones</h3><p>Registro de asistentes con control de cupo y sin duplicados.</p></article>
+        <article><i class="ic">✔</i><h3>Certificados</h3><p>Constancia para cada persona que asistió, lista al terminar el evento.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-band" id="proceso">
+    <div class="wrap">
+      <h2>Así trabajamos contigo</h2>
+      <ol class="steps">
+        <li><b>Nos cuentas tu idea</b><span>Tipo de evento, fecha aproximada y cuántas personas esperas.</span></li>
+        <li><b>Te proponemos un plan</b><span>Programa, salas, ponentes y presupuesto por escrito.</span></li>
+        <li><b>Abrimos las inscripciones</b><span>Controlamos cupos y confirmaciones hasta el último día.</span></li>
+        <li><b>Operamos el día del evento</b><span>Registro de asistencia y certificados al cierre.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="light" id="contacto">
+    <div class="wrap two">
+      <div>
+        <h2>Cuéntanos qué quieres organizar</h2>
+        <p class="sec-lead">Completa el formulario y deja tu propuesta lista para que el equipo la retome.</p>
+        <p class="note"><b>Importante:</b> esta página no tiene servidor. Tu solicitud se guarda solo en este navegador y no se envía a nadie hasta que el equipo de Eventia la conecte a un canal de contacto.</p>
+        <aside class="saved" id="guardadas" hidden><h3>Tus solicitudes guardadas</h3><ul id="listaGuardadas"></ul><button type="button" class="link" id="btnBorrar">Borrar solicitudes</button></aside>
+      </div>
+      <form id="formCotiza" class="card form" novalidate>
+        <div class="field"><label for="nombre">Nombre completo</label><input id="nombre" class="input" autocomplete="name" placeholder="Ana Pérez"><p class="err" id="eNombre"></p></div>
+        <div class="field"><label for="correo">Correo electrónico</label><input id="correo" class="input" type="email" autocomplete="email" placeholder="ana@correo.com"><p class="err" id="eCorreo"></p></div>
+        <div class="row">
+          <div class="field"><label for="tipo">Tipo de evento</label><select id="tipo" class="input"><option value="">Elige uno</option><option>Congreso</option><option>Feria</option><option>Jornada de charlas</option><option>Taller o capacitación</option><option>Otro</option></select><p class="err" id="eTipo"></p></div>
+          <div class="field"><label for="asist">Asistentes estimados</label><input id="asist" class="input" type="number" inputmode="numeric" placeholder="150"><p class="err" id="eAsist"></p></div>
+        </div>
+        <div class="field"><label for="fecha">Fecha aproximada</label><input id="fecha" class="input" type="date"><p class="err" id="eFecha"></p></div>
+        <div class="field"><label for="msg">Mensaje <small>(opcional, máx. 300 caracteres)</small></label><textarea id="msg" class="input" rows="3" maxlength="300"></textarea></div>
+        <button class="btn btn-block" type="submit">Guardar solicitud</button>
+        <div id="alerta" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="light alt" id="faq">
+    <div class="wrap narrow">
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿Qué tipos de evento organizan?</summary><p>Congresos, ferias, jornadas de charlas y talleres, presenciales o con sesiones en sala.</p></details>
+      <details><summary>¿Cómo controlan el cupo?</summary><p>Cada charla tiene un cupo fijo. Cuando se llena, no se aceptan más inscripciones y se avisa al asistente.</p></details>
+      <details><summary>¿Quién recibe el certificado?</summary><p>Solo quienes asistieron. La asistencia se registra el día del evento.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño y la duración. La cotización es gratuita y se entrega por escrito.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="img/logo.png" alt="Eventia">
+  <p>Tus eventos, sin caos. Tus datos, con claridad.</p>
+  <form id="formNews" class="news" novalidate>
+    <label for="nCorreo" class="sr">Correo para novedades</label>
+    <input id="nCorreo" class="input" type="email" placeholder="Tu correo para recibir novedades" autocomplete="email">
+    <button class="btn btn-sm" type="submit">Suscribirme</button>
+    <p class="err" id="eNews" role="status"></p>
+  </form>
+  <small>© <span id="year">2026</span> Eventia</small>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

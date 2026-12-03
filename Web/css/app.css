@@ -321,3 +321,52 @@ body { background: radial-gradient(520px 320px at 92% -4%, rgb(232 96 28 / .16),
 .event-list li strong { display: flex; align-items: center; }
 .event-list li { padding: .9rem 0; }
 .event-list .tag--dark, .occ-row .tag--dark { background: var(--metal-950); padding: .3rem .85rem; }
+
+/* ==========================================================================
+   REPORTES — selector de niveles, filtros, resumen y exportación
+   ========================================================================== */
+.reportes-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.reportes-nivel {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .55rem 1rem; border: 1px solid var(--fog-300); border-radius: 999px;
+  background: #fff; color: var(--metal-700); font-weight: 600; font-size: .9rem;
+  cursor: pointer; transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+}
+.reportes-nivel:hover { border-color: var(--ember); color: var(--ember-text); }
+.reportes-nivel.active { background: var(--metal-950); border-color: var(--metal-950); color: #fff; }
+.reportes-nivel i { font-size: 1rem; }
+
+.reportes-filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; align-items: end; }
+.reportes-filtros .form-label { font-size: .85rem; font-weight: 600; color: var(--metal-700); margin-bottom: .3rem; }
+.reportes-check { display: flex; align-items: center; gap: .5rem; min-height: 38px; }
+.reportes-check label { margin: 0; font-size: .9rem; color: var(--metal-700); }
+.reportes-acciones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+.reportes-origen {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .25rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 600;
+  background: var(--ember-soft); color: var(--ember-text);
+}
+.reportes-origen.demo { background: rgb(91 100 106 / .12); color: var(--fog-700); }
+
+.resumen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; }
+.resumen-card {
+  border: 1px solid var(--fog-200); border-left: 3px solid var(--ember);
+  border-radius: 8px; padding: .75rem .9rem; background: #fff;
+}
+.resumen-card p { margin: 0; }
+.resumen-card .resumen-etiqueta { font-size: .78rem; color: var(--fog-700); text-transform: uppercase; letter-spacing: .04em; }
+.resumen-card .resumen-valor { font-size: 1.35rem; font-weight: 800; line-height: 1.2; color: var(--metal-900); }
+
+.reportes-tabla { font-size: .9rem; }
+.reportes-tabla thead th { white-space: nowrap; font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color: var(--fog-700); }
+.reportes-tabla td.numero, .reportes-tabla th.numero { text-align: right; font-variant-numeric: tabular-nums; }
+.reportes-estado { display: inline-block; padding: .2rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 600; background: var(--fog-100); color: var(--metal-700); }
+.reportes-estado--ok { background: rgb(62 207 106 / .14); color: #237a3a; }
+.reportes-estado--aviso { background: var(--ember-soft); color: var(--ember-text); }
+.reportes-estado--error { background: rgb(220 53 69 / .13); color: #a71d2a; }
+
+@media (max-width: 575.98px) {
+  .reportes-nivel { flex: 1 1 auto; justify-content: center; }
+  .resumen-valor { font-size: 1.15rem; }
+}

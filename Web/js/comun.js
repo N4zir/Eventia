@@ -103,6 +103,7 @@ function montarLayout(paginaActiva, tituloBusqueda = "Buscar en la tabla...") {
         { id: "asistentes", texto: "Asistentes", href: "asistentes.html", icono: "bi-people", grupo: "Participantes" },
         { id: "inscripciones", texto: "Inscripciones", href: "inscripciones.html", icono: "bi-ticket-perforated", grupo: "Participantes" },
         { id: "certificados", texto: "Certificados", href: "certificados.html", icono: "bi-shield-check", grupo: "Participantes" },
+        { id: "reportes", texto: "Reportes", href: "reportes.html", icono: "bi-file-earmark-bar-graph", grupo: "Análisis" },
         { id: "usuarios", texto: "Usuarios", href: "usuarios.html", icono: "bi-shield-lock", grupo: "Administración" }
     ];
 

@@ -5,7 +5,7 @@ using namespace std;
 ApiEvento::ApiEvento(const string& connStr)
     : usuarios_(connStr), asistentes_(connStr), eventos_(connStr),
       ponentes_(connStr), charlas_(connStr), inscripciones_(connStr),
-      certificados_(connStr) {
+      certificados_(connStr), reportes_(connStr) {
     configurarCors();
     registrarRutas();
 }
@@ -30,4 +30,5 @@ void ApiEvento::registrarRutas() {
     charlas_.registrarRutas(app_);
     inscripciones_.registrarRutas(app_);
     certificados_.registrarRutas(app_);
+    reportes_.registrarRutas(app_);
 }

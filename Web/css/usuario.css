@@ -1,0 +1,19 @@
+/* Portal de usuario: solo ajustes sobre ../css/app.css y ../styles.css */
+.home-nav a[aria-current="page"] { color: var(--ember); border-bottom: 2px solid var(--ember); }
+.fav { border: 0; background: transparent; font-size: 1.3rem; color: var(--ember-text); cursor: pointer; border-radius: 8px; min-width: 40px; min-height: 40px; }
+.fav:hover { background: var(--ember-soft); }
+.page-hero { padding: 2.5rem clamp(1rem, 5vw, 3rem); color: var(--fog-100); border-radius: 0 0 40px 40px; background: radial-gradient(70% 90% at 0 100%, rgb(232 96 28 / .45), transparent 70%), var(--metal); }
+.page-hero h1 { font-size: clamp(1.8rem, 1rem + 2.5vw, 2.6rem); font-weight: 700; }
+.page-hero p { color: var(--fog-300); max-width: 60ch; margin-top: .4rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; margin-bottom: 1rem; }
+.toolbar .input { max-width: 340px; }
+.toolbar label { display: inline-flex; gap: .5rem; align-items: center; font-weight: 500; }
+.toolbar output { color: var(--fog-700); margin-left: auto; }
+.charlas { margin-bottom: 1rem; }
+.event-list li { flex-wrap: wrap; }
+.acciones { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.btn-ghost-dark { margin-top: 0; }
+.steps { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: p; }
+.steps .panel-card::before { counter-increment: p; content: counter(p); display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: .6rem; border-radius: 50%; background: var(--ember); color: var(--metal-950); font-weight: 800; }
+#resumen { padding: .8rem 1rem; margin-bottom: 1rem; background: var(--fog-100); border-radius: var(--radius); font-size: .9375rem; }
+.check { margin-top: .25rem; }

@@ -146,8 +146,10 @@
     <ClCompile Include="ApiEventosCrud.cpp" />
     <ClCompile Include="ApiInscripciones.cpp" />
     <ClCompile Include="ApiPonentes.cpp" />
+    <ClCompile Include="ApiReportes.cpp" />
     <ClCompile Include="ApiUsuarios.cpp" />
     <ClCompile Include="AsistenteDatabase.cpp" />
+    <ClCompile Include="ReporteDatabase.cpp" />
     <ClCompile Include="CertificadoDatabase.cpp" />
     <ClCompile Include="CharlaDatabase.cpp" />
     <ClCompile Include="EventoDatabase.cpp" />
@@ -164,6 +166,7 @@
     <ClInclude Include="ApiEventosCrud.h" />
     <ClInclude Include="ApiInscripciones.h" />
     <ClInclude Include="ApiPonentes.h" />
+    <ClInclude Include="ApiReportes.h" />
     <ClInclude Include="ApiUsuarios.h" />
     <ClInclude Include="Asistente.h" />
     <ClInclude Include="AsistenteDatabase.h" />
@@ -178,6 +181,7 @@
     <ClInclude Include="InscripcionDatabase.h" />
     <ClInclude Include="Ponente.h" />
     <ClInclude Include="PonenteDatabase.h" />
+    <ClInclude Include="ReporteDatabase.h" />
     <ClInclude Include="SqlUtf8.h" />
     <ClInclude Include="Usuario.h" />
     <ClInclude Include="UsuarioDatabase.h" />

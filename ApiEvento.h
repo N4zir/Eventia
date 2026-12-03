@@ -9,6 +9,7 @@
 #include "ApiCharlas.h"
 #include "ApiInscripciones.h"
 #include "ApiCertificados.h"
+#include "ApiReportes.h"
 #include <string>
 
 // Servidor único del taller. Agrupa todas las APIs en un solo puerto.
@@ -31,4 +32,5 @@ private:
     ApiCharlas charlas_;
     ApiInscripciones inscripciones_;
     ApiCertificados certificados_;
+    ApiReportes reportes_;
 };

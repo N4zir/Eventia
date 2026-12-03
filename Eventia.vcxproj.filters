@@ -36,10 +36,16 @@
     <ClCompile Include="ApiPonentes.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ApiReportes.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="ApiUsuarios.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="AsistenteDatabase.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ReporteDatabase.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CertificadoDatabase.cpp">
@@ -86,6 +92,9 @@
     <ClInclude Include="ApiPonentes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ApiReportes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="ApiUsuarios.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -126,6 +135,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PonenteDatabase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ReporteDatabase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SqlUtf8.h">

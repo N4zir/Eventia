@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eventia | Portal de usuario</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1113;--bg2:#161a1d;--card:#1b2024;--line:#2a3036;--tx:#f1ede7;--mu:#a7adb4;--em:#ff7a2f;--em2:#e8601c;--ok:#5fd38d;--bad:#ff8a7a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f6f2ec;--bg2:#ece6dd;--card:#fff;--line:#ddd5ca;--tx:#16191c;--mu:#555c63;--em:#b8420a;--ok:#14783d;--bad:#b3261e;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem clamp(1rem,5vw,3rem);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:1.4rem;text-decoration:none;display:flex;align-items:center;gap:.5rem;margin-right:auto}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--em2);box-shadow:0 0 18px var(--em2);animation:pulse 2.4s infinite}
+nav{display:flex;gap:.25rem;flex-wrap:wrap}
+nav a{padding:.45rem .8rem;border-radius:99px;text-decoration:none;color:var(--mu);font-weight:600;transition:.2s}
+nav a:hover{color:var(--tx);background:var(--bg2)}
+nav a[aria-current=page]{color:var(--tx);background:var(--card);box-shadow:inset 0 -2px var(--em2)}
+button,.btn{font:inherit;cursor:pointer}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:.7rem 1.3rem;border-radius:12px;font-weight:700;text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--em2)}
+.btn.em{background:var(--em2);border-color:var(--em2);color:#150d07;box-shadow:0 8px 28px -8px var(--em2)}
+.btn.sm{padding:.4rem .8rem;font-size:.875rem}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.tg{border-radius:50%;width:40px;height:40px;padding:0}
+main{min-height:70vh}
+.wrap{padding:4rem clamp(1rem,5vw,3rem);max-width:1200px;margin:auto}
+.hero{position:relative;overflow:hidden;padding:6rem clamp(1rem,5vw,3rem) 4rem;text-align:center}
+.hero::before,.hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 12s ease-in-out infinite;z-index:0}
+.hero::before{background:var(--em2);left:-120px;top:-80px}
+.hero::after{background:#3b6cff;right:-140px;bottom:-160px;animation-delay:-6s;opacity:.22}
+.hero>*{position:relative;z-index:1}
+.hero h1,.ph h1{font-size:clamp(2.4rem,1.2rem+5vw,5rem);line-height:1.05;font-weight:800;max-width:15ch;margin:0 auto 1rem}
+.hero h1 span,h2 span{background:linear-gradient(90deg,var(--em),#ffc27a,var(--em));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.hero p.lead{color:var(--mu);font-size:1.2rem;max-width:56ch;margin:0 auto 2rem}
+.cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.kpis{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));max-width:900px;margin:3rem auto 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem}
+.kpi b{display:block;font-size:2.6rem;font-weight:800;color:var(--em);line-height:1}
+.kpi small{color:var(--mu)}
+.mq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:.9rem 0}
+.mq div{display:flex;gap:3rem;width:max-content;animation:mq 28s linear infinite;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem}
+h2{font-size:clamp(1.7rem,1rem+2.2vw,2.6rem);font-weight:800;line-height:1.1;margin-bottom:.6rem}
+.sub{color:var(--mu);max-width:62ch;margin-bottom:2rem}
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.5rem;transition:.25s;display:flex;flex-direction:column;gap:.5rem}
+.card:hover{transform:translateY(-6px);border-color:var(--em2);box-shadow:0 18px 40px -22px var(--em2)}
+.card .ic{font-size:1.8rem}
+.card h3,.card h4{font-size:1.2rem}
+.card p{color:var(--mu);font-size:.95rem}
+.card p b{color:var(--tx)}
+.num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--em2);color:#150d07;font-weight:800}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.about{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--em2),#7a3cff);color:#fff}
+.tag{display:inline-block;padding:.15rem .7rem;border-radius:99px;font-size:.78rem;font-weight:700;background:var(--bg2);border:1px solid var(--line)}
+.tag.on{background:var(--em2);color:#150d07;border-color:var(--em2)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.fav{background:none;border:0;font-size:1.3rem;color:var(--em);border-radius:8px;min-width:40px;min-height:40px}
+.fav:hover{background:var(--bg2)}
+.bar{height:8px;background:var(--bg2);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--em2),#ffc27a);border-radius:9px}
+.bar.hi i{background:linear-gradient(90deg,#ff5a4d,#ff9a4d)}
+.ph{padding:3.5rem clamp(1rem,5vw,3rem) 1rem;max-width:1200px;margin:auto}
+.ph h1{margin:0 0 .5rem;max-width:none;font-size:clamp(2rem,1rem+3vw,3.2rem)}
+.tb{display:flex;gap:.8rem 1rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.in{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:.7rem 1rem;font:inherit}
+.in:focus{outline:2px solid var(--em2);border-color:transparent}
+.tb .in{max-width:340px}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--tx);padding:.4rem 1rem;border-radius:99px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--em2);border-color:var(--em2);color:#150d07}
+.form{display:grid;gap:1rem;max-width:560px}
+.form label{font-weight:600;display:block;margin-bottom:.3rem}
+.err{color:var(--bad);font-size:.85rem;min-height:1.1em}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.li{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;padding:1rem 0;border-bottom:1px solid var(--line);list-style:none}
+.li small{display:block;color:var(--mu)}
+pre{background:var(--bg2);padding:1rem;border-radius:12px;width:100%;white-space:pre-wrap;font-size:.85rem}
+.split{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}.row .in{flex:1;min-width:160px}
+.vacio{color:var(--mu)}
+footer{border-top:1px solid var(--line);padding:2rem clamp(1rem,5vw,3rem);color:var(--mu);display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@keyframes float{50%{transform:translate(60px,40px) scale(1.12)}}
+@keyframes shine{to{background-position:200%}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes pulse{50%{opacity:.4}}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="v"></main>
+<footer><b>Eventia</b><small>Portal de usuario sin servidor: tus datos se guardan en este navegador.</small></footer>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const hoy=()=>iso(new Date());
+const desde=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const fl=v=>{const[a,m,d]=v.split("-").map(Number);return new Date(a,m-1,d).toLocaleDateString("es",{day:"numeric",month:"short",year:"numeric"})};
+const K={ins:"eventia_u_ins_v2",fav:"eventia_u_fav_v2",perfil:"eventia_u_perfil_v2"};
+const EVENTOS=[{id:1,nombre:"Semana de la Ingeniería",fechaInicio:desde(5),fechaFin:desde(7)},{id:2,nombre:"Jornada de Datos y Software",fechaInicio:desde(21),fechaFin:desde(22)},{id:3,nombre:"Congreso de Innovación 2026",fechaInicio:desde(-40),fechaFin:desde(-38)}];
+const PONENTES=[{id:1,nombre:"Lucía Vargas",institucion:"Universidad Mayor de San Andrés"},{id:2,nombre:"Marco Quispe",institucion:"Laboratorio de Software"},{id:3,nombre:"Carla Mamani",institucion:"Instituto de Datos"},{id:4,nombre:"Diego Rojas",institucion:"Centro de Ciberseguridad"}];
+const CHARLAS=[
+{id:1,eventoId:1,ponenteId:1,titulo:"Introducción a la inteligencia artificial",descripcion:"Conceptos clave y casos reales, sin fórmulas.",sala:"Auditorio",horaInicio:"09:00",cupo:60,inscritos:41},
+{id:2,eventoId:1,ponenteId:2,titulo:"C++ moderno para sistemas",descripcion:"Buenas prácticas del estándar actual.",sala:"Lab 3",horaInicio:"11:00",cupo:25,inscritos:25},
+{id:3,eventoId:2,ponenteId:3,titulo:"Modelado de bases de datos con SQL Server",descripcion:"Del diagrama entidad-relación a las tablas.",sala:"Lab 1",horaInicio:"10:00",cupo:30,inscritos:8},
+{id:4,eventoId:2,ponenteId:4,titulo:"Seguridad web para principiantes",descripcion:"Los errores más comunes y cómo evitarlos.",sala:"Sala 2",horaInicio:"15:30",cupo:40,inscritos:12},
+{id:5,eventoId:3,ponenteId:1,titulo:"Tendencias en innovación tecnológica",descripcion:"Panorama de la industria para los próximos años.",sala:"Auditorio",horaInicio:"09:30",cupo:80,inscritos:80}];
+const CERTS=[{codigo:"CERT-DEMO0001",asistente:"Ana Torrez",correo:"ana@demo.com",charlaId:5,emision:desde(-37)}];
+const mem={};
+const Store={leer(k,d){try{const v=JSON.parse(localStorage.getItem(k));if(v!=null)return v}catch{}return k in mem?mem[k]:d},escribir(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}return true},borrar(k){delete mem[k];try{localStorage.removeItem(k)}catch{}}};
+const evento=id=>EVENTOS.find(e=>e.id===id),ponente=id=>PONENTES.find(p=>p.id===id),charla=id=>CHARLAS.find(c=>c.id===id);
+const norm=t=>String(t??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function estado(e){const h=hoy();if(h<e.fechaInicio)return{t:"Próximo",on:false,activo:true};if(h>e.fechaFin)return{t:"Finalizado",on:false,activo:false};return{t:"En curso",on:true,activo:true}}
+const misIns=()=>Store.leer(K.ins,[]);
+const ocupados=c=>c.inscritos+misIns().filter(i=>i.charlaId===c.id).length;
+const libres=c=>Math.max(0,c.cupo-ocupados(c));
+const abierta=c=>estado(evento(c.eventoId)).activo&&libres(c)>0;
+const porFecha=(a,b)=>(evento(a.eventoId).fechaInicio+a.horaInicio).localeCompare(evento(b.eventoId).fechaInicio+b.horaInicio);
+const correoOk=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s).trim());
+function inscribir(charlaId,nombre,correo){
+  const c=charla(charlaId);correo=String(correo).trim().toLowerCase();
+  if(!c||!abierta(c))return{ok:false,error:"Esa charla ya no admite inscripciones."};
+  const l=misIns();
+  if(l.some(i=>i.charlaId===charlaId&&i.correo===correo))return{ok:false,error:"Ese correo ya está inscrito en esta charla."};
+  const id=l.reduce((m,i)=>Math.max(m,i.id),0)+1;
+  const ins={id,charlaId,nombre:String(nombre).trim(),correo,codigo:"INS-"+charlaId+"-"+String(id).padStart(3,"0"),fecha:hoy()};
+  l.push(ins);Store.escribir(K.ins,l);return{ok:true,ins};
+}
+const favs=()=>Store.leer(K.fav,[]),esFav=id=>favs().includes(id);
+const alternarFav=id=>Store.escribir(K.fav,esFav(id)?favs().filter(x=>x!==id):[...favs(),id]);
+
+let st={q:"",ev:0,solo:false,pre:0,pend:0,comp:0};
+const NAV=[["inicio","Inicio"],["programa","Programa"],["mis-inscripciones","Mis inscripciones"],["certificados","Certificados"]];
+const vista=()=>{const h=location.hash.slice(1);return NAV.some(n=>n[0]===h)||h==="inscripcion"?h:"inicio"};
+const go=v=>{location.hash=v};
+
+function tarjeta(c){
+  const e=evento(c.eventoId),p=ponente(c.ponenteId),s=estado(e),o=Math.min(ocupados(c),c.cupo),pct=Math.round(o/c.cupo*100),f=esFav(c.id);
+  const acc=abierta(c)?`<button class="btn em sm" data-ins="${c.id}">Inscribirme</button>`:`<button class="btn sm" disabled>${s.activo?"Sin cupos":"Evento finalizado"}</button>`;
+  return `<article class="card rv"><div class="top"><span class="tag ${s.on?"on":""}">${s.t}</span><button class="fav" data-fav="${c.id}" aria-pressed="${f}" aria-label="${f?"Quitar de guardadas":"Guardar charla"}">${f?"★":"☆"}</button></div>
+<h4>${esc(c.titulo)}</h4><p>${esc(c.descripcion)}</p><p><b>${esc(p.nombre)}</b> · ${esc(p.institucion)}</p><p>${esc(e.nombre)} · ${fl(e.fechaInicio)}</p><p>${esc(c.sala)} · ${esc(c.horaInicio)}</p>
+<p>${o} / ${c.cupo} inscritos</p><div class="bar ${pct>=80?"hi":""}" style="--w:${pct}%"><i></i></div>${acc}</article>`;
+}
+const ph=(t,d)=>`<section class="ph rv"><h1>${t}</h1><p class="sub">${d}</p></section>`;
+
+const V={
+inicio(){
+  const v=EVENTOS.filter(e=>estado(e).activo),ch=CHARLAS.filter(c=>v.includes(evento(c.eventoId)));
+  const k=[[v.length,"Eventos vigentes"],[ch.length,"Charlas"],[ch.reduce((s,c)=>s+libres(c),0),"Cupos libres"],[PONENTES.length,"Ponentes"]];
+  const marq=EVENTOS.map(e=>esc(e.nombre)).concat(["Inscripción en línea","Certificados verificables","Programa actualizado"]);
+  return `<section class="hero"><h1>Tus eventos, sin caos. <span>Tus datos, con claridad.</span></h1><p class="lead">Eventia reúne charlas, ponentes e inscripciones en un solo lugar, y entrega certificados que cualquiera puede verificar.</p>
+<div class="cta"><button class="btn em" data-go="programa">Ver programa</button><button class="btn" data-go="inscripcion">Inscribirme</button></div>
+<div class="kpis">${k.map(x=>`<div class="kpi"><b class="cnt" data-n="${x[0]}">0</b><small>${x[1]}</small></div>`).join("")}</div></section>
+<div class="mq" aria-hidden="true"><div>${[...marq,...marq].map(t=>`<span>✦ ${t}</span>`).join("")}</div></div>
+<section class="wrap" id="sobre"><div class="about rv"><div><h2>Quiénes <span>somos</span></h2><p class="sub">Eventia es una plataforma para organizar eventos académicos y técnicos. Conecta a organizadores, ponentes y asistentes: el programa se publica, los cupos se controlan y cada asistencia queda certificada con un código verificable.</p><p class="sub"><b>Misión.</b> [Escribe aquí la misión de la empresa].<br><b>Visión.</b> [Escribe aquí la visión de la empresa].</p></div>
+<div class="grid"><div class="card"><span class="ic">📅</span><h3>Eventos</h3><p>Congresos, jornadas y semanas temáticas con fechas y estado claros.</p></div><div class="card"><span class="ic">🎤</span><h3>Ponentes</h3><p>Especialistas de universidades, laboratorios e institutos.</p></div><div class="card"><span class="ic">🛡️</span><h3>Certificación</h3><p>Cada certificado se valida por código o por correo.</p></div></div></div></section>
+<div class="alt"><section class="wrap"><div class="rv"><h2>Próximas <span>charlas</span></h2><p class="sub">Las tres más cercanas con cupo disponible.</p></div><div class="grid">${CHARLAS.filter(abierta).sort(porFecha).slice(0,3).map(tarjeta).join("")||'<p class="vacio">No hay charlas abiertas por ahora.</p>'}</div></section></div>
+<section class="wrap"><div class="rv"><h2>Cómo <span>funciona</span></h2></div><div class="grid">
+<div class="card rv"><span class="num">1</span><h3>Explora</h3><p>Busca por título, ponente o sala y filtra por evento.</p></div><div class="card rv"><span class="num">2</span><h3>Inscríbete</h3><p>Reserva con tu nombre y correo. Recibes un código.</p></div><div class="card rv"><span class="num">3</span><h3>Certifícate</h3><p>Verifica tu certificado con su código o tu correo.</p></div></div></section>
+<div class="alt"><section class="wrap"><div class="rv"><h2>Nuestros <span>ponentes</span></h2></div><div class="grid">${PONENTES.map(p=>`<div class="card rv"><div class="av">${esc(p.nombre.split(" ").map(x=>x[0]).join(""))}</div><h3>${esc(p.nombre)}</h3><p>${esc(p.institucion)}</p></div>`).join("")}</div></section></div>
+<section class="wrap"><div class="card rv" style="text-align:center;align-items:center;padding:3rem"><h2>Habla con <span>Eventia</span></h2><p class="sub">Correo: [correo de contacto] · Teléfono: [teléfono] · Dirección: [dirección] · Horario: [horario de atención]</p><button class="btn em" data-go="inscripcion">Reservar mi lugar</button></div></section>`;
+},
+programa(){
+  return ph("Programa","Todas las charlas con su ponente, sala, horario y cupo.")+`<section class="wrap" style="padding-top:1rem"><div class="tb"><input class="in" id="q" type="search" placeholder="Buscar por título, ponente o sala" aria-label="Buscar charlas" value="${esc(st.q)}"><label><input type="checkbox" id="solo" ${st.solo?"checked":""}> Solo con cupo</label><output id="cuenta" aria-live="polite" style="margin-left:auto;color:var(--mu)"></output></div>
+<div class="chips" role="group" aria-label="Filtrar por evento">${[{id:0,nombre:"Todos"},...EVENTOS].map(e=>`<button class="chip" data-ev="${e.id}" aria-pressed="${e.id===st.ev}">${esc(e.nombre)}</button>`).join("")}</div><div class="grid" id="lista"></div></section>`;
+},
+inscripcion(){
+  const ab=CHARLAS.filter(abierta).sort(porFecha),pf=Store.leer(K.perfil,null);
+  return ph("Inscripción","Reserva tu lugar en una charla.")+`<section class="wrap" style="padding-top:1rem"><div class="card" style="max-width:600px"><div id="resumen" class="sub" style="margin:0"></div>
+<form id="formIns" class="form" novalidate><div><label for="fCharla">Charla</label><select class="in" id="fCharla"><option value="">Selecciona una charla</option>${ab.map(c=>`<option value="${c.id}" ${c.id===st.pre?"selected":""}>${esc(c.titulo)} (${esc(evento(c.eventoId).nombre)})</option>`).join("")}</select><p class="err" id="eCharla" role="alert"></p></div>
+<div><label for="fNombre">Nombre completo</label><input class="in" id="fNombre" maxlength="100" autocomplete="name" value="${esc(pf?.nombre)}"><p class="err" id="eNombre" role="alert"></p></div>
+<div><label for="fCorreo">Correo electrónico</label><input class="in" id="fCorreo" type="email" maxlength="120" autocomplete="email" value="${esc(pf?.correo)}"><p class="err" id="eCorreo" role="alert"></p></div>
+<label><input type="checkbox" id="fRec" ${pf?"checked":""}> Recordar mis datos en este navegador</label><button class="btn em" type="submit">Reservar mi lugar</button><p id="msg" role="status" aria-live="polite"></p></form></div></section>`;
+},
+"mis-inscripciones"(){return ph("Mis inscripciones","Tus reservas y las charlas que guardaste.")+`<section class="wrap" style="padding-top:1rem"><div class="card"><h2 style="font-size:1.5rem">Inscripciones</h2><ul id="ins" style="padding:0"></ul></div></section><section class="wrap" style="padding-top:0"><h2>Charlas <span>guardadas</span></h2><div class="grid" id="favs"></div></section>`},
+certificados(){return ph("Certificados","Verifica un código o busca los certificados de tu correo. Para probar: CERT-DEMO0001 o ana@demo.com.")+`<section class="wrap" style="padding-top:1rem"><div class="split"><div class="card"><h3>Por código</h3><form id="formCod" class="row" novalidate><input class="in" id="fCodigo" maxlength="20" placeholder="CERT-XXXXXXXX" aria-label="Código del certificado"><button class="btn em" type="submit">Verificar</button></form><p id="msgCod" role="status" aria-live="polite"></p></div><div class="card"><h3>Por correo</h3><form id="formCor" class="row" novalidate><input class="in" id="fCor" type="email" placeholder="tu@correo.com" aria-label="Correo"><button class="btn em" type="submit">Buscar</button></form><p id="msgCor" role="status" aria-live="polite"></p></div></div></section>`}
+};
+
+function pintarLista(){
+  const l=CHARLAS.filter(c=>(!st.ev||c.eventoId===st.ev)&&(!st.solo||abierta(c))&&norm(c.titulo+" "+ponente(c.ponenteId).nombre+" "+c.sala).includes(norm(st.q))).sort(porFecha);
+  $("#lista").innerHTML=l.map(tarjeta).join("")||'<p class="vacio">No hay charlas con esos filtros.</p>';
+  $("#cuenta").textContent=l.length+(l.length===1?" charla":" charlas");reveal();
+}
+function pintarIns(){
+  const l=misIns();
+  $("#ins").innerHTML=l.length?l.map(i=>{const c=charla(i.charlaId),el=evento(c.eventoId);return `<li class="li"><div><strong>${esc(c.titulo)}</strong><small>${esc(i.nombre)} · ${esc(i.correo)} · ${fl(el.fechaInicio)}</small></div><div class="row"><span class="tag on">${esc(i.codigo)}</span><button class="btn sm" data-comp="${i.id}">Comprobante</button><button class="btn sm" data-can="${i.id}">${st.pend===i.id?"¿Confirmar?":"Cancelar"}</button></div>${st.comp===i.id?`<pre>EVENTIA · COMPROBANTE DE INSCRIPCIÓN\nCódigo: ${esc(i.codigo)}\nAsistente: ${esc(i.nombre)} (${esc(i.correo)})\nCharla: ${esc(c.titulo)}\nEvento: ${esc(el.nombre)}\nFecha: ${el.fechaInicio} ${esc(c.horaInicio)}\nSala: ${esc(c.sala)}</pre>`:""}</li>`}).join(""):'<li class="vacio">Aún no tienes inscripciones. Explora el programa.</li>';
+  $("#favs").innerHTML=favs().map(charla).filter(Boolean).map(tarjeta).join("")||'<p class="vacio">Guarda charlas con la estrella para verlas aquí.</p>';reveal();
+}
+const aviso=(s,t,ok)=>{const m=$(s);m.textContent=t;m.className=ok?"ok":"bad"};
+const detalle=c=>{const ch=charla(c.charlaId);return `<strong>${esc(c.asistente)}</strong> asistió a “${esc(ch.titulo)}” (${esc(evento(ch.eventoId).nombre)}). Código ${esc(c.codigo)}, emitido el ${fl(c.emision)}.`};
+
+function init(v){
+  if(v==="programa")pintarLista();
+  if(v==="mis-inscripciones")pintarIns();
+  if(v==="inscripcion"){
+    const sel=$("#fCharla"),res=()=>{const c=charla(Number(sel.value));$("#resumen").innerHTML=c?`<strong>${esc(c.titulo)}</strong><br>${esc(ponente(c.ponenteId).nombre)} · ${esc(c.sala)} · ${esc(c.horaInicio)}<br>${fl(evento(c.eventoId).fechaInicio)} · quedan ${libres(c)} cupos`:"Elige una charla para ver sus datos."};
+    sel.addEventListener("change",res);res();
+    $("#formIns").addEventListener("submit",e=>{
+      e.preventDefault();
+      const id=Number(sel.value),n=$("#fNombre").value,c=$("#fCorreo").value,er={};
+      if(!id)er.charla="Selecciona una charla.";
+      if(n.trim().length<3)er.nombre="Escribe tu nombre completo (mínimo 3 letras).";
+      if(!correoOk(c))er.correo="Escribe un correo válido, por ejemplo nombre@dominio.com.";
+      [["charla","#fCharla","#eCharla"],["nombre","#fNombre","#eNombre"],["correo","#fCorreo","#eCorreo"]].forEach(([k,i,o])=>{$(o).textContent=er[k]||"";$(i).setAttribute("aria-invalid",String(!!er[k]))});
+      if(Object.keys(er).length)return aviso("#msg","Revisa los campos marcados.",false);
+      const r=inscribir(id,n,c);if(!r.ok)return aviso("#msg",r.error,false);
+      $("#fRec").checked?Store.escribir(K.perfil,{nombre:n.trim(),correo:c.trim().toLowerCase()}):Store.borrar(K.perfil);
+      $("#msg").className="ok";$("#msg").innerHTML=`Inscripción confirmada. Tu código es <strong>${esc(r.ins.codigo)}</strong>. Búscalo en “Mis inscripciones”.`;res();
+    });
+  }
+  if(v==="certificados"){
+    $("#formCod").addEventListener("submit",e=>{e.preventDefault();const cod=$("#fCodigo").value.trim().toUpperCase(),c=CERTS.find(x=>x.codigo===cod);
+      if(!cod)return aviso("#msgCod","Escribe el código del certificado.",false);
+      if(!c)return aviso("#msgCod","No encontramos ese código. Revisa que esté completo.",false);
+      $("#msgCod").className="ok";$("#msgCod").innerHTML="Certificado válido: "+detalle(c)});
+    $("#formCor").addEventListener("submit",e=>{e.preventDefault();const cor=$("#fCor").value.trim().toLowerCase();
+      if(!correoOk(cor))return aviso("#msgCor","Escribe un correo válido.",false);
+      const l=CERTS.filter(x=>x.correo===cor);
+      if(!l.length)return aviso("#msgCor","No hay certificados emitidos para ese correo.",false);
+      $("#msgCor").className="ok";$("#msgCor").innerHTML=l.map(detalle).join("<br>")});
+  }
+}
+let io;
+function reveal(){
+  if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll(".rv:not(.in)").forEach(x=>io.observe(x));
+}
+function contar(){
+  document.querySelectorAll(".cnt").forEach(el=>{const n=+el.dataset.n,t0=performance.now();
+    const f=t=>{const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+}
+function pintarTop(v){
+  $("#top").innerHTML=`<a href="#inicio" class="brand"><i></i>Eventia</a><nav aria-label="Principal">${NAV.map(([id,t])=>`<a href="#${id}"${id===v?' aria-current="page"':""}>${t}</a>`).join("")}</nav><button class="btn tg" id="tema" aria-label="Cambiar tema claro u oscuro">◐</button>`;
+}
+function render(){
+  const v=vista();pintarTop(v);$("#v").innerHTML=V[v]();init(v);reveal();if(v==="inicio")contar();window.scrollTo(0,0);
+}
+document.addEventListener("click",ev=>{
+  const t=ev.target,b=n=>t.closest("["+n+"]");
+  if(b("data-go")){go(b("data-go").dataset.go);return}
+  if(b("data-ins")){st.pre=Number(b("data-ins").dataset.ins);go("inscripcion");if(vista()==="inscripcion")render();return}
+  if(b("data-fav")){alternarFav(Number(b("data-fav").dataset.fav));const v=vista();if(v==="programa")pintarLista();else if(v==="mis-inscripciones")pintarIns();else render();return}
+  if(b("data-ev")){st.ev=Number(b("data-ev").dataset.ev);document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b("data-ev"))));pintarLista();return}
+  if(b("data-comp")){const i=Number(b("data-comp").dataset.comp);st.comp=st.comp===i?0:i;pintarIns();return}
+  if(b("data-can")){const i=Number(b("data-can").dataset.can);if(st.pend===i){Store.escribir(K.ins,misIns().filter(x=>x.id!==i));st.pend=0}else st.pend=i;pintarIns();return}
+  if(t.closest("#tema")){const r=document.documentElement;r.dataset.theme=r.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("eventia_tema",r.dataset.theme)}catch{}}
+});
+document.addEventListener("input",e=>{if(e.target.id==="q"){st.q=e.target.value;pintarLista()}});
+document.addEventListener("change",e=>{if(e.target.id==="solo"){st.solo=e.target.checked;pintarLista()}});
+window.addEventListener("hashchange",render);
+try{const t=localStorage.getItem("eventia_tema");if(t)document.documentElement.dataset.theme=t}catch{}
+render();
+</script>
+</body>
+</html>
