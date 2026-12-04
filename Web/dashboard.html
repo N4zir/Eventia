@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard | Eventia</title>
   <meta name="theme-color" content="#15181b">
+  <script src="js/tema.js"></script>
   <link rel="icon" type="image/png" href="img/mark.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -20,86 +21,202 @@
     <header class="topbar" id="topbar"></header>
     <main class="content">
       <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div><h1 class="page-title">Panel general</h1><p class="page-subtitle mb-0" id="fechaHoy"></p></div>
-        <div class="d-flex gap-2">
+        <div>
+          <h1 class="page-title">Panel general</h1>
+          <p class="page-subtitle mb-0" id="fechaHoy"></p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="periodo-chip" id="periodoChip"><i class="bi bi-calendar-range"></i> Enero – Noviembre 2026</span>
           <a class="btn btn-eventia btn-sm px-3" href="reportes.html"><i class="bi bi-file-earmark-bar-graph me-1"></i> Reportes</a>
           <button type="button" class="btn btn-outline-secondary btn-sm" id="btnActualizar"><i class="bi bi-arrow-clockwise me-1"></i> Actualizar</button>
         </div>
       </div>
       <div id="alerta" aria-live="polite"></div>
-      <div class="row g-3 mb-4"><div class="col-6 col-md-4 col-xl-2"><div class="kpi-card kpi-card--dark"><i class="bi bi-people-fill kpi-ghost"></i><div><p class="kpi-label"><i class="bi bi-graph-up-arrow"></i>Inscripciones</p><p class="kpi-value" id="kInscripciones">—</p><span class="kpi-delta" id="kdInscripciones">&nbsp;</span></div></div></div><div class="col-6 col-md-4 col-xl-2"><div class="kpi-card "><div><p class="kpi-label"><i class="bi bi-calendar-event"></i>Eventos</p><p class="kpi-value" id="kEventos">—</p><span class="kpi-delta" id="kdEventos">&nbsp;</span></div></div></div><div class="col-6 col-md-4 col-xl-2"><div class="kpi-card "><div><p class="kpi-label"><i class="bi bi-mic-fill"></i>Charlas</p><p class="kpi-value" id="kCharlas">—</p><span class="kpi-delta" id="kdCharlas">&nbsp;</span></div></div></div><div class="col-6 col-md-4 col-xl-2"><div class="kpi-card "><div><p class="kpi-label"><i class="bi bi-person-video3"></i>Ponentes</p><p class="kpi-value" id="kPonentes">—</p><span class="kpi-delta" id="kdPonentes">&nbsp;</span></div></div></div><div class="col-6 col-md-4 col-xl-2"><div class="kpi-card "><div><p class="kpi-label"><i class="bi bi-people-fill"></i>Asistentes</p><p class="kpi-value" id="kAsistentes">—</p><span class="kpi-delta" id="kdAsistentes">&nbsp;</span></div></div></div><div class="col-6 col-md-4 col-xl-2"><div class="kpi-card "><div><p class="kpi-label"><i class="bi bi-shield-check"></i>Certificados</p><p class="kpi-value" id="kCertificados">—</p><span class="kpi-delta" id="kdCertificados">&nbsp;</span></div></div></div></div>
-      <div class="row g-3 mb-3">
-        <div class="col-12 col-xl-7"><section class="panel-card h-100">
-          <h2 class="panel-title"><i class="bi bi-people-fill panel-ico"></i>Ocupación de charlas</h2><p class="panel-subtitle mb-0">Inscritos frente al cupo, de mayor a menor ocupación.</p>
-          <div class="occ-list" id="ocupacion"><p class="text-muted mb-0">Cargando...</p></div></section></div>
-        <div class="col-12 col-xl-5"><section class="panel-card h-100">
-          <h2 class="panel-title"><i class="bi bi-calendar-event panel-ico"></i>Eventos</h2><p class="panel-subtitle mb-0">En curso y próximos primero.</p>
-          <ul class="event-list" id="listaEventos"><li class="text-muted">Cargando...</li></ul></section></div>
+
+      <div class="row g-3 mb-4" id="kpis">
+        <div class="col-6 col-md-4 col-xl-2"><div class="kpi-card kpi-card--dark"><i class="bi bi-people-fill kpi-ghost"></i><div><p class="kpi-label"><i class="bi bi-graph-up-arrow"></i>Inscripciones</p><p class="kpi-value" id="kInscripciones">—</p><span class="kpi-delta" id="kdInscripciones">&nbsp;</span></div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="kpi-card"><div><p class="kpi-label"><i class="bi bi-calendar-event"></i>Eventos</p><p class="kpi-value" id="kEventos">—</p><span class="kpi-delta" id="kdEventos">&nbsp;</span></div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="kpi-card"><div><p class="kpi-label"><i class="bi bi-mic-fill"></i>Charlas</p><p class="kpi-value" id="kCharlas">—</p><span class="kpi-delta" id="kdCharlas">&nbsp;</span></div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="kpi-card"><div><p class="kpi-label"><i class="bi bi-person-video3"></i>Ponentes</p><p class="kpi-value" id="kPonentes">—</p><span class="kpi-delta" id="kdPonentes">&nbsp;</span></div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="kpi-card"><div><p class="kpi-label"><i class="bi bi-people-fill"></i>Asistentes</p><p class="kpi-value" id="kAsistentes">—</p><span class="kpi-delta" id="kdAsistentes">&nbsp;</span></div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="kpi-card"><div><p class="kpi-label"><i class="bi bi-shield-check"></i>Certificados</p><p class="kpi-value" id="kCertificados">—</p><span class="kpi-delta" id="kdCertificados">&nbsp;</span></div></div></div>
       </div>
-      <section class="panel-card">
-        <h2 class="panel-title"><i class="bi bi-ticket-perforated panel-ico"></i>Últimas inscripciones</h2><p class="panel-subtitle mb-2">Las seis más recientes.</p>
-        <div class="table-responsive"><table class="table table-custom align-middle mb-0">
-          <thead><tr><th>Asistente</th><th>Charla</th><th>Fecha</th><th>Asistencia</th></tr></thead>
-          <tbody id="ultimas"><tr><td colspan="4" class="text-center text-muted py-4">Cargando...</td></tr></tbody></table></div>
-      </section>
+
+      <div class="accordion accordion-eventia" id="acordeonDashboard">
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="hResumen">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#cResumen" aria-expanded="true" aria-controls="cResumen">
+              <i class="bi bi-speedometer2 panel-ico"></i>
+              <span class="acc-titulo">Resumen del periodo</span>
+              <span class="acc-meta" id="metaResumen">Enero – Noviembre 2026</span>
+            </button>
+          </h2>
+          <div id="cResumen" class="accordion-collapse collapse show" aria-labelledby="hResumen" data-bs-parent="#acordeonDashboard">
+            <div class="accordion-body">
+              <p class="panel-subtitle mb-3">Indicadores acumulados entre enero y noviembre de 2026.</p>
+              <div class="resumen-grid" id="resumenPeriodo">
+                <p class="text-muted mb-0">Cargando indicadores...</p>
+              </div>
+              <div class="row g-3 mt-1">
+                <div class="col-12 col-lg-6">
+                  <div class="mini-panel">
+                    <h3 class="mini-panel-title"><i class="bi bi-trophy"></i> Evento con mayor asistencia</h3>
+                    <div id="eventoTop"><p class="text-muted mb-0">Cargando...</p></div>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                  <div class="mini-panel">
+                    <h3 class="mini-panel-title"><i class="bi bi-mic"></i> Charla con mayor ocupación</h3>
+                    <div id="charlaTop"><p class="text-muted mb-0">Cargando...</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="hMeses">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cMeses" aria-expanded="false" aria-controls="cMeses">
+              <i class="bi bi-bar-chart-line panel-ico"></i>
+              <span class="acc-titulo">Actividad mes a mes</span>
+              <span class="acc-meta" id="metaMeses">11 meses</span>
+            </button>
+          </h2>
+          <div id="cMeses" class="accordion-collapse collapse" aria-labelledby="hMeses" data-bs-parent="#acordeonDashboard">
+            <div class="accordion-body">
+              <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+                <div>
+                  <p class="panel-subtitle mb-0">Inscripciones y asistencias registradas en cada mes de 2026.</p>
+                </div>
+                <div class="leyenda-chart">
+                  <span><i class="punto punto--ins"></i> Inscripciones</span>
+                  <span><i class="punto punto--asi"></i> Asistencias</span>
+                </div>
+              </div>
+              <div class="mes-chart" id="mesChart"></div>
+              <div class="table-responsive mt-3">
+                <table class="table table-custom table-hover align-middle mb-0">
+                  <thead><tr><th>Mes</th><th class="numero">Eventos</th><th class="numero">Charlas</th><th class="numero">Inscripciones</th><th class="numero">Asistencias</th><th class="numero">Asistencia %</th></tr></thead>
+                  <tbody id="tablaMeses"><tr><td colspan="6" class="text-center text-muted py-4">Cargando...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="hOcupacion">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cOcupacion" aria-expanded="false" aria-controls="cOcupacion">
+              <i class="bi bi-people panel-ico"></i>
+              <span class="acc-titulo">Ocupación de charlas</span>
+              <span class="acc-meta" id="metaOcupacion">—</span>
+            </button>
+          </h2>
+          <div id="cOcupacion" class="accordion-collapse collapse" aria-labelledby="hOcupacion" data-bs-parent="#acordeonDashboard">
+            <div class="accordion-body">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <p class="panel-subtitle mb-0">Inscritos frente al cupo disponible, de mayor a menor ocupación.</p>
+                <select class="form-select form-select-sm filtro-inline" id="filtroOcupacion" aria-label="Filtrar ocupación por evento">
+                  <option value="">Todos los eventos</option>
+                </select>
+              </div>
+              <div class="occ-list occ-list--scroll" id="ocupacion"><p class="text-muted mb-0">Cargando...</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="hEventos">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cEventos" aria-expanded="false" aria-controls="cEventos">
+              <i class="bi bi-calendar-event panel-ico"></i>
+              <span class="acc-titulo">Eventos y asistencia</span>
+              <span class="acc-meta" id="metaEventos">—</span>
+            </button>
+          </h2>
+          <div id="cEventos" class="accordion-collapse collapse" aria-labelledby="hEventos" data-bs-parent="#acordeonDashboard">
+            <div class="accordion-body">
+              <p class="panel-subtitle mb-3">Detalle de los eventos del año, ordenados por fecha de inicio.</p>
+              <div class="table-responsive">
+                <table class="table table-custom table-hover align-middle mb-0">
+                  <thead><tr><th>Evento</th><th>Periodo</th><th>Estado</th><th class="numero">Charlas</th><th class="numero">Inscritos</th><th class="numero">Asistentes</th><th class="numero">Asistencia %</th></tr></thead>
+                  <tbody id="tablaEventos"><tr><td colspan="7" class="text-center text-muted py-4">Cargando...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="hPonentes">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cPonentes" aria-expanded="false" aria-controls="cPonentes">
+              <i class="bi bi-person-video3 panel-ico"></i>
+              <span class="acc-titulo">Ponentes destacados</span>
+              <span class="acc-meta" id="metaPonentes">—</span>
+            </button>
+          </h2>
+          <div id="cPonentes" class="accordion-collapse collapse" aria-labelledby="hPonentes" data-bs-parent="#acordeonDashboard">
+            <div class="accordion-body">
+              <p class="panel-subtitle mb-3">Participación de cada ponente según sus charlas e inscripciones.</p>
+              <div class="table-responsive">
+                <table class="table table-custom table-hover align-middle mb-0">
+                  <thead><tr><th>Ponente</th><th>Institución</th><th class="numero">Charlas</th><th class="numero">Eventos</th><th class="numero">Inscritos</th><th class="numero">Ocupación media</th></tr></thead>
+                  <tbody id="tablaPonentes"><tr><td colspan="6" class="text-center text-muted py-4">Cargando...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="hUltimas">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cUltimas" aria-expanded="false" aria-controls="cUltimas">
+              <i class="bi bi-ticket-perforated panel-ico"></i>
+              <span class="acc-titulo">Últimas inscripciones</span>
+              <span class="acc-meta" id="metaUltimas">—</span>
+            </button>
+          </h2>
+          <div id="cUltimas" class="accordion-collapse collapse" aria-labelledby="hUltimas" data-bs-parent="#acordeonDashboard">
+            <div class="accordion-body">
+              <div class="table-responsive">
+                <table class="table table-custom table-hover align-middle mb-0">
+                  <thead><tr><th>Asistente</th><th>Evento</th><th>Charla</th><th>Fecha</th><th>Asistencia</th></tr></thead>
+                  <tbody id="ultimas"><tr><td colspan="5" class="text-center text-muted py-4">Cargando...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="hCertificados">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cCertificados" aria-expanded="false" aria-controls="cCertificados">
+              <i class="bi bi-patch-check panel-ico"></i>
+              <span class="acc-titulo">Certificados emitidos</span>
+              <span class="acc-meta" id="metaCertificados">—</span>
+            </button>
+          </h2>
+          <div id="cCertificados" class="accordion-collapse collapse" aria-labelledby="hCertificados" data-bs-parent="#acordeonDashboard">
+            <div class="accordion-body">
+              <div class="resumen-grid mb-3" id="resumenCertificados"></div>
+              <div class="table-responsive">
+                <table class="table table-custom table-hover align-middle mb-0">
+                  <thead><tr><th>Código</th><th>Asistente</th><th>Evento</th><th>Charla</th><th>Emisión</th></tr></thead>
+                  <tbody id="tablaCertificados"><tr><td colspan="5" class="text-center text-muted py-4">Cargando...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </main>
   </div>
 </div>
 <div class="sidebar-overlay" id="overlay"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/comun.js"></script>
-<script>
-const sesion = montarLayout("dashboard", "Buscar en el panel...");
-document.getElementById("fechaHoy").innerHTML = '<i class="bi bi-calendar3 me-2"></i>' + new Date().toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-document.getElementById("btnActualizar").addEventListener("click", cargarDashboard);
-if (sesion) cargarDashboard();
-
-async function cargarDashboard() {
-    const rutas = ["/eventos", "/charlas", "/ponentes", "/asistentes", "/inscripciones", "/certificados"];
-    const res = await Promise.allSettled(rutas.map(cargarLista));
-    const [eventos, charlas, ponentes, asistentes, inscripciones, certificados] = res.map(r => r.status === "fulfilled" ? r.value : []);
-    const fallos = rutas.filter((_, i) => res[i].status === "rejected");
-    if (fallos.length) mostrarAlerta(`No se pudieron cargar: ${fallos.join(", ")}. ${res.find(r => r.status === "rejected").reason.message}`, "warning");
-    else document.getElementById("alerta").innerHTML = "";
-
-    const ok = r => r.status === "fulfilled";
-    const kpi = (id, i, lista) => document.getElementById(id).textContent = ok(res[i]) ? lista.length : "—";
-    kpi("kEventos", 0, eventos); kpi("kCharlas", 1, charlas); kpi("kPonentes", 2, ponentes);
-    kpi("kAsistentes", 3, asistentes); kpi("kInscripciones", 4, inscripciones); kpi("kCertificados", 5, certificados);
-
-    const asistieron = inscripciones.filter(i => esVerdadero(i.asistio));
-    const usadas = new Set(certificados.map(c => Number(c.inscripcionId)));
-    document.getElementById("kdInscripciones").innerHTML = inscripciones.length ? `<i class="bi bi-arrow-up kpi-up"></i> ${Math.round(asistieron.length * 100 / inscripciones.length)} % ha asistido` : "Sin inscripciones";
-    document.getElementById("kdEventos").textContent = `${eventos.filter(e => estadoEvento(e).orden !== 2).length} activos o próximos`;
-    document.getElementById("kdCertificados").textContent = `${asistieron.filter(i => !usadas.has(Number(i.id))).length} por emitir`;
-
-    const conteo = id => inscripciones.filter(i => Number(i.charlaId) === Number(id)).length;
-
-    // Ocupación de charlas
-    const filas = charlas.map(c => ({ c, n: conteo(c.id), r: conteo(c.id) / Math.max(Number(c.cupo), 1) })).sort((a, b) => b.r - a.r).slice(0, 8);
-    document.getElementById("ocupacion").innerHTML = filas.length ? filas.map(({ c, n, r }) => `
-        <div class="occ-row ${r >= .8 ? "is-high" : ""}">
-            <div><span class="occ-title">${esc(c.titulo)}</span>
-                ${r >= 1 ? '<span class="tag tag--dark ms-2">Lleno</span>' : r >= .8 ? '<span class="tag tag--accent ms-2">Casi lleno</span>' : ""}</div>
-            <span class="occ-count">${n} / ${Number(c.cupo)}</span>
-            <div class="occ-meta" style="grid-column:1/-1"><span>${esc(c.eventoNombre || "—")}</span><span>Sala ${esc(c.sala)}</span><span>${esc(String(c.horaInicio || "").slice(0, 5))}</span></div>
-            <div class="occ-bar"><i style="--w:${Math.min(r, 1) * 100}%"></i></div>
-        </div>`).join("") : '<p class="text-muted mb-0">Aún no hay charlas registradas.</p>';
-
-    // Eventos
-    const orden = [...eventos].sort((a, b) => estadoEvento(a).orden - estadoEvento(b).orden || fechaISO(a.fechaInicio).localeCompare(fechaISO(b.fechaInicio))).slice(0, 6);
-    document.getElementById("listaEventos").innerHTML = orden.length ? orden.map(e => { const st = estadoEvento(e); return `
-        <li><div><strong>${esc(e.nombre)}</strong><small>${esc(fechaLegible(e.fechaInicio))} al ${esc(fechaLegible(e.fechaFin))}, ${charlas.filter(c => Number(c.eventoId) === Number(e.id)).length} charlas</small></div>
-        <span class="tag ${st.clase}">${st.texto}</span></li>`; }).join("") : '<li class="text-muted">Aún no hay eventos registrados.</li>';
-
-    // Últimas inscripciones
-    const ult = [...inscripciones].sort((a, b) => fechaISO(b.fecha).localeCompare(fechaISO(a.fecha)) || b.id - a.id).slice(0, 6);
-    document.getElementById("ultimas").innerHTML = ult.length ? ult.map(i => `
-        <tr><td class="fw-medium">${esc(i.asistenteNombre || "—")}</td><td>${esc(i.charlaTitulo || "—")}</td>
-        <td>${esc(fechaLegible(i.fecha))}</td><td><span class="tag ${esVerdadero(i.asistio) ? "tag--accent" : "tag--muted"}">${esVerdadero(i.asistio) ? "Asistió" : "Pendiente"}</span></td></tr>`).join("")
-        : filaVacia(4, "Aún no hay inscripciones.");
-    aplicarBusqueda();
-}
-</script>
+<script src="js/dashboard.js"></script>
 </body>
 </html>

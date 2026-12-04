@@ -1,56 +1,68 @@
 #include "ReporteDatabase.h"
 #include "Conexion.h"
 #include "SqlUtf8.h"
-#include <chrono>
-#include <ctime>
-#include <sstream>
 #include <stdexcept>
+#include <string>
 #include <utility>
+#include <vector>
 
 using namespace std;
 
 namespace {
 
-    ValorReporte texto(const string& valor) {
-        return ValorReporte::deTexto(valor);
+    // Agrega una condición y su valor solo si el filtro tiene datos.
+    void agregarFiltro(vector<string>& condiciones, vector<wstring>& valores,
+        const string& valor, const string& condicion) {
+        if (valor.empty()) return;
+        condiciones.push_back(condicion);
+        valores.push_back(aWide(valor));
     }
 
-    ValorReporte numero(double valor) {
-        return ValorReporte::deNumero(valor);
+    // Igual que agregarFiltro, pero para identificadores numéricos (0 = sin filtro).
+    void agregarFiltroNumero(vector<string>& condiciones, vector<wstring>& valores,
+        int valor, const string& condicion) {
+        if (valor <= 0) return;
+        condiciones.push_back(condicion);
+        valores.push_back(aWide(to_string(valor)));
     }
 
-    string fechaCorta(const string& valor) {
-        return valor.size() >= 10 ? valor.substr(0, 10) : valor;
+    // Une las condiciones en una cláusula WHERE (vacía si no hay filtros).
+    string clausulaWhere(const vector<string>& condiciones) {
+        if (condiciones.empty()) return "";
+        string where = " WHERE ";
+        for (size_t i = 0; i < condiciones.size(); ++i) {
+            if (i > 0) where += " AND ";
+            where += condiciones[i];
+        }
+        return where;
     }
 
-    double porcentaje(double parte, double total) {
-        return total > 0.0 ? parte * 100.0 / total : 0.0;
+    // Une las condiciones para el ON de un LEFT JOIN.
+    string clausulaAnd(const vector<string>& condiciones) {
+        string extra;
+        for (const auto& condicion : condiciones)
+            extra += " AND " + condicion;
+        return extra;
     }
 
-    string hoyISO() {
-        const auto ahora = chrono::system_clock::to_time_t(chrono::system_clock::now());
-        tm tiempo{};
-        localtime_s(&tiempo, &ahora);
-        ostringstream salida;
-        salida << put_time(&tiempo, "%Y-%m-%d");
-        return salida.str();
+    // Asocia cada valor al signo ? que le corresponde, en orden.
+    // Los indicadores deben seguir vivos hasta ejecutar la sentencia.
+    void bindFiltros(SQLHSTMT stmt, const vector<wstring>& valores, vector<SQLLEN>& indicadores) {
+        indicadores.assign(valores.size(), 0);
+        for (size_t i = 0; i < valores.size(); ++i)
+            bindTexto(stmt, static_cast<SQLUSMALLINT>(i + 1), valores[i], indicadores[i], 100);
     }
 
-    string ahoraISO() {
-        const auto ahora = chrono::system_clock::to_time_t(chrono::system_clock::now());
-        tm tiempo{};
-        localtime_s(&tiempo, &ahora);
-        ostringstream salida;
-        salida << put_time(&tiempo, "%Y-%m-%dT%H:%M:%S");
-        return salida.str();
+    void unirValores(vector<wstring>& destino, const vector<wstring>& origen) {
+        destino.insert(destino.end(), origen.begin(), origen.end());
     }
 
-    double leerNumero(SQLHSTMT stmt, SQLUSMALLINT columna) {
-        double valor = 0.0;
+    int leerEntero(SQLHSTMT stmt, SQLUSMALLINT columna) {
+        SQLINTEGER valor = 0;
         SQLLEN indicador = 0;
-        if (!SQL_SUCCEEDED(SQLGetData(stmt, columna, SQL_C_DOUBLE, &valor, sizeof(valor), &indicador)))
-            return 0.0;
-        return indicador == SQL_NULL_DATA ? 0.0 : valor;
+        if (!SQL_SUCCEEDED(SQLGetData(stmt, columna, SQL_C_SLONG, &valor, sizeof(valor), &indicador)))
+            return 0;
+        return indicador == SQL_NULL_DATA ? 0 : static_cast<int>(valor);
     }
 
     bool leerBooleano(SQLHSTMT stmt, SQLUSMALLINT columna) {
@@ -61,394 +73,164 @@ namespace {
         return indicador != SQL_NULL_DATA && valor != 0;
     }
 
-    string estadoEvento(const string& inicio, const string& fin, const string& hoy) {
-        const string i = fechaCorta(inicio);
-        const string f = fechaCorta(fin);
-        if (!i.empty() && i > hoy)
-            return "Próximo";
-        if (!f.empty() && f < hoy)
-            return "Finalizado";
-        return "En curso";
+    void ejecutarConsulta(SQLHSTMT stmt, const string& sql, const string& mensaje) {
+        if (!SQL_SUCCEEDED(::ejecutar(stmt, sql)))
+            throw runtime_error(mensaje);
     }
 
 } // namespace
-
-ValorReporte ValorReporte::deTexto(const string& valor) {
-    ValorReporte v;
-    v.texto = valor;
-    v.esNumero = false;
-    return v;
-}
-
-ValorReporte ValorReporte::deNumero(double valor) {
-    ValorReporte v;
-    v.numero = valor;
-    v.esNumero = true;
-    return v;
-}
 
 ReporteDatabase::ReporteDatabase(string connectionString)
     : connStr_(std::move(connectionString)) {
 }
 
-vector<ReporteInfo> ReporteDatabase::catalogo() const {
-    vector<ReporteInfo> lista;
-    lista.push_back({
-        "basico", "Básico", "Ocupación y asistencia por charla",
-        "Ajustar cupos, salas y reprogramar charlas con baja convocatoria.",
-        "Filtra por fecha de inscripción, evento y ponente."
-    });
-    lista.push_back({
-        "intermedio", "Intermedio", "Rendimiento de eventos",
-        "Decidir qué eventos repetir, mantener o suspender según asistencia y certificación.",
-        "El rango se aplica a los eventos que se solapan con él."
-    });
-    lista.push_back({
-        "avanzado", "Avanzado", "Trazabilidad de certificación",
-        "Auditar pendientes de emisión y certificados sin asistencia registrada.",
-        "La fecha considerada es la emisión si existe certificado; si no, la inscripción."
-    });
-    return lista;
-}
-
-ResultadoReporte ReporteDatabase::ejecutar(const string& id, const FiltrosReporte& filtros) const {
-    if (id == "basico")
-        return ocupacionAsistencia(filtros);
-    if (id == "intermedio")
-        return rendimientoEventos(filtros);
-    if (id == "avanzado")
-        return trazabilidadCertificacion(filtros);
-    throw runtime_error("Reporte desconocido: " + id);
-}
-
-// ---------------------------------------------------------------------------
-// BÁSICO: ocupación y asistencia por charla
-// Rango aplicado a Inscripciones.Fecha (fecha de inscripción).
-// ---------------------------------------------------------------------------
-ResultadoReporte ReporteDatabase::ocupacionAsistencia(const FiltrosReporte& filtros) const {
+// BÁSICO: inscripciones con evento, charla, fecha y asistencia.
+vector<FilaInscripcion> ReporteDatabase::inscripciones(const FiltrosReporte& fl) const {
     Conexion con(connStr_);
 
+    vector<string> condiciones;
+    vector<wstring> valores;
+    agregarFiltroNumero(condiciones, valores, fl.eventoId, "e.Id = CAST(? AS INT)");
+    agregarFiltro(condiciones, valores, fl.desde, "CAST(i.Fecha AS date) >= CAST(? AS DATE)");
+    agregarFiltro(condiciones, valores, fl.hasta, "CAST(i.Fecha AS date) <= CAST(? AS DATE)");
+    if (fl.soloAsistieron)
+        condiciones.push_back("i.Asistio = 1");
+
     const string sql =
-        "SELECT c.Id, c.Titulo, e.Nombre, c.Sala, c.Cupo, "
-        "COUNT(i.Id), SUM(CASE WHEN i.Asistio = 1 THEN 1 ELSE 0 END) "
-        "FROM Charlas AS c "
-        "INNER JOIN Eventos AS e ON e.Id = c.EventoId "
-        "LEFT JOIN Inscripciones AS i ON i.CharlaId = c.Id "
-        "AND (? IS NULL OR CAST(i.Fecha AS date) >= ?) "
-        "AND (? IS NULL OR CAST(i.Fecha AS date) <= ?) "
-        "WHERE (? IS NULL OR c.EventoId = ?) "
-        "AND (? IS NULL OR c.PonenteId = ?) "
-        "GROUP BY c.Id, c.Titulo, e.Nombre, c.Sala, c.Cupo "
-        "ORDER BY e.Nombre, c.Titulo";
+        "SELECT i.Id, ISNULL(a.Nombre, ''), ISNULL(e.Nombre, ''), ISNULL(c.Titulo, ''), "
+        "CONVERT(VARCHAR(10), i.Fecha, 23), i.Asistio "
+        "FROM Inscripciones AS i "
+        "JOIN Asistentes AS a ON a.Id = i.AsistenteId "
+        "JOIN Charlas AS c ON c.Id = i.CharlaId "
+        "JOIN Eventos AS e ON e.Id = c.EventoId" +
+        clausulaWhere(condiciones) +
+        " ORDER BY e.Nombre, c.Titulo, a.Nombre";
 
-    const wstring wDesde = aWide(filtros.desde);
-    const wstring wHasta = aWide(filtros.hasta);
-    SQLLEN indDesde1 = 0, indDesde2 = 0, indHasta1 = 0, indHasta2 = 0;
-    bindTextoOpcional(con.stmt, 1, wDesde, indDesde1, 10);
-    bindTextoOpcional(con.stmt, 2, wDesde, indDesde2, 10);
-    bindTextoOpcional(con.stmt, 3, wHasta, indHasta1, 10);
-    bindTextoOpcional(con.stmt, 4, wHasta, indHasta2, 10);
+    vector<SQLLEN> indicadores;
+    bindFiltros(con.stmt, valores, indicadores);
+    ejecutarConsulta(con.stmt, sql, "Error en el reporte de inscripciones.");
 
-    SQLINTEGER evento1 = filtros.eventoId, evento2 = filtros.eventoId;
-    SQLINTEGER ponente1 = filtros.ponenteId, ponente2 = filtros.ponenteId;
-    SQLLEN indEvento1 = 0, indEvento2 = 0, indPonente1 = 0, indPonente2 = 0;
-    bindEnteroOpcional(con.stmt, 5, evento1, indEvento1);
-    bindEnteroOpcional(con.stmt, 6, evento2, indEvento2);
-    bindEnteroOpcional(con.stmt, 7, ponente1, indPonente1);
-    bindEnteroOpcional(con.stmt, 8, ponente2, indPonente2);
-
-    if (!SQL_SUCCEEDED(::ejecutar(con.stmt, sql)))
-        throw runtime_error("Error al generar el reporte de ocupación y asistencia.");
-
-    ResultadoReporte resultado;
-    resultado.reporte = "basico";
-    resultado.titulo = "Ocupación y asistencia por charla";
-    resultado.finalidad = "Ajustar cupos, salas y reprogramar charlas con baja convocatoria.";
-    resultado.generadoEn = ahoraISO();
-    resultado.columnas = {
-        {"charla", "Charla", "texto"},
-        {"evento", "Evento", "texto"},
-        {"sala", "Sala", "texto"},
-        {"cupo", "Cupo", "numero"},
-        {"inscritos", "Inscritos", "numero"},
-        {"asistieron", "Asistieron", "numero"},
-        {"ocupacion", "Ocupación %", "porcentaje"},
-        {"asistencia", "Asistencia %", "porcentaje"}
-    };
-
-    double totalCupo = 0.0, totalInscritos = 0.0, totalAsistieron = 0.0;
-    double sumaOcupacion = 0.0;
-    size_t charlas = 0;
-
+    vector<FilaInscripcion> filas;
     while (true) {
         const SQLRETURN ret = SQLFetch(con.stmt);
-        if (ret == SQL_NO_DATA)
-            break;
+        if (ret == SQL_NO_DATA) break;
         if (!SQL_SUCCEEDED(ret))
-            throw runtime_error("Error al leer el reporte de ocupación y asistencia.");
+            throw runtime_error("Error al leer el reporte de inscripciones.");
 
-        leerNumero(con.stmt, 1); // Id; se lee para respetar el orden de columnas.
-        const string titulo = leerTexto(con.stmt, 2);
-        const string evento = leerTexto(con.stmt, 3);
-        const string sala = leerTexto(con.stmt, 4);
-        const double cupo = leerNumero(con.stmt, 5);
-        const double inscritos = leerNumero(con.stmt, 6);
-        const double asistieron = leerNumero(con.stmt, 7);
-        const double ocupacion = porcentaje(inscritos, cupo);
-        const double asistencia = porcentaje(asistieron, inscritos);
+        FilaInscripcion f;
+        f.id = leerEntero(con.stmt, 1);
+        f.asistente = leerTexto(con.stmt, 2);
+        f.evento = leerTexto(con.stmt, 3);
+        f.charla = leerTexto(con.stmt, 4);
+        f.fecha = leerTexto(con.stmt, 5);
+        f.asistio = leerBooleano(con.stmt, 6);
 
-        resultado.filas.push_back({
-            texto(titulo), texto(evento), texto(sala), numero(cupo),
-            numero(inscritos), numero(asistieron), numero(ocupacion), numero(asistencia)
-        });
-
-        totalCupo += cupo;
-        totalInscritos += inscritos;
-        totalAsistieron += asistieron;
-        sumaOcupacion += ocupacion;
-        ++charlas;
+        filas.push_back(f);
     }
-
-    resultado.resumen = {
-        {"Charlas analizadas", numero(static_cast<double>(charlas))},
-        {"Cupo total", numero(totalCupo)},
-        {"Inscripciones", numero(totalInscritos)},
-        {"Asistencias", numero(totalAsistieron)},
-        {"Ocupación media", numero(charlas ? sumaOcupacion / static_cast<double>(charlas) : 0.0)},
-        {"Asistencia global", numero(porcentaje(totalAsistieron, totalInscritos))}
-    };
-    return resultado;
+    return filas;
 }
 
-// ---------------------------------------------------------------------------
-// INTERMEDIO: rendimiento de eventos
-// Rango aplicado a la intersección entre [FechaInicio, FechaFin] y [desde, hasta].
-// ---------------------------------------------------------------------------
-ResultadoReporte ReporteDatabase::rendimientoEventos(const FiltrosReporte& filtros) const {
+// INTERMEDIO: totales por evento. El rango de fechas se aplica a las
+// inscripciones, no a las fechas del evento.
+vector<FilaEventoResumen> ReporteDatabase::resumenEventos(const FiltrosReporte& fl) const {
     Conexion con(connStr_);
 
+    vector<string> condicionesFecha;
+    vector<wstring> valoresFecha;
+    agregarFiltro(condicionesFecha, valoresFecha, fl.desde, "CAST(i.Fecha AS date) >= CAST(? AS DATE)");
+    agregarFiltro(condicionesFecha, valoresFecha, fl.hasta, "CAST(i.Fecha AS date) <= CAST(? AS DATE)");
+
+    vector<string> condiciones;
+    vector<wstring> valoresWhere;
+    agregarFiltroNumero(condiciones, valoresWhere, fl.eventoId, "e.Id = CAST(? AS INT)");
+
+    // Los parámetros del ON van antes que los del WHERE.
+    vector<wstring> valores = valoresFecha;
+    unirValores(valores, valoresWhere);
+
     const string sql =
-        "SELECT e.Id, e.Nombre, e.FechaInicio, e.FechaFin, "
-        "COUNT(DISTINCT c.Id), COUNT(i.Id), "
-        "SUM(CASE WHEN i.Asistio = 1 THEN 1 ELSE 0 END), "
-        "COUNT(DISTINCT ce.Id) "
+        "SELECT e.Id, ISNULL(e.Nombre, ''), CONVERT(VARCHAR(10), e.FechaInicio, 23), "
+        "CONVERT(VARCHAR(10), e.FechaFin, 23), COUNT(DISTINCT c.Id), "
+        "COUNT(DISTINCT i.Id), "
+        "ISNULL(SUM(CASE WHEN i.Asistio = 1 THEN 1 ELSE 0 END), 0) "
         "FROM Eventos AS e "
         "LEFT JOIN Charlas AS c ON c.EventoId = e.Id "
-        "LEFT JOIN Inscripciones AS i ON i.CharlaId = c.Id "
-        "LEFT JOIN Certificados AS ce ON ce.InscripcionId = i.Id "
-        "WHERE (? IS NULL OR CAST(e.FechaInicio AS date) <= ?) "
-        "AND (? IS NULL OR CAST(e.FechaFin AS date) >= ?) "
-        "AND (? IS NULL OR e.Id = ?) "
-        "GROUP BY e.Id, e.Nombre, e.FechaInicio, e.FechaFin "
-        "ORDER BY e.FechaInicio, e.Nombre";
+        "LEFT JOIN Inscripciones AS i ON i.CharlaId = c.Id" +
+        clausulaAnd(condicionesFecha) +
+        clausulaWhere(condiciones) +
+        " GROUP BY e.Id, e.Nombre, e.FechaInicio, e.FechaFin "
+        " ORDER BY e.FechaInicio, e.Nombre";
 
-    const wstring wDesde = aWide(filtros.desde);
-    const wstring wHasta = aWide(filtros.hasta);
-    SQLLEN indHasta1 = 0, indHasta2 = 0, indDesde1 = 0, indDesde2 = 0;
-    bindTextoOpcional(con.stmt, 1, wHasta, indHasta1, 10);
-    bindTextoOpcional(con.stmt, 2, wHasta, indHasta2, 10);
-    bindTextoOpcional(con.stmt, 3, wDesde, indDesde1, 10);
-    bindTextoOpcional(con.stmt, 4, wDesde, indDesde2, 10);
+    vector<SQLLEN> indicadores;
+    bindFiltros(con.stmt, valores, indicadores);
+    ejecutarConsulta(con.stmt, sql, "Error en el reporte de resumen por evento.");
 
-    SQLINTEGER evento1 = filtros.eventoId, evento2 = filtros.eventoId;
-    SQLLEN indEvento1 = 0, indEvento2 = 0;
-    bindEnteroOpcional(con.stmt, 5, evento1, indEvento1);
-    bindEnteroOpcional(con.stmt, 6, evento2, indEvento2);
-
-    if (!SQL_SUCCEEDED(::ejecutar(con.stmt, sql)))
-        throw runtime_error("Error al generar el reporte de rendimiento de eventos.");
-
-    ResultadoReporte resultado;
-    resultado.reporte = "intermedio";
-    resultado.titulo = "Rendimiento de eventos";
-    resultado.finalidad = "Decidir qué eventos repetir, mantener o suspender según asistencia y certificación.";
-    resultado.generadoEn = ahoraISO();
-    resultado.columnas = {
-        {"evento", "Evento", "texto"},
-        {"inicio", "Inicio", "texto"},
-        {"fin", "Fin", "texto"},
-        {"estado", "Estado", "texto"},
-        {"charlas", "Charlas", "numero"},
-        {"inscritos", "Inscritos", "numero"},
-        {"asistieron", "Asistieron", "numero"},
-        {"asistencia", "Asistencia %", "porcentaje"},
-        {"certificados", "Certificados", "numero"},
-        {"sugerencia", "Sugerencia", "texto"}
-    };
-
-    const string hoy = hoyISO();
-    double totalCharlas = 0.0, totalInscritos = 0.0, totalAsistieron = 0.0, totalCertificados = 0.0;
-    size_t eventos = 0;
-
+    vector<FilaEventoResumen> filas;
     while (true) {
         const SQLRETURN ret = SQLFetch(con.stmt);
-        if (ret == SQL_NO_DATA)
-            break;
+        if (ret == SQL_NO_DATA) break;
         if (!SQL_SUCCEEDED(ret))
-            throw runtime_error("Error al leer el reporte de rendimiento de eventos.");
+            throw runtime_error("Error al leer el reporte de resumen por evento.");
 
-        leerNumero(con.stmt, 1); // Id.
-        const string nombre = leerTexto(con.stmt, 2);
-        const string inicio = fechaCorta(leerTexto(con.stmt, 3));
-        const string fin = fechaCorta(leerTexto(con.stmt, 4));
-        const double charlas = leerNumero(con.stmt, 5);
-        const double inscritos = leerNumero(con.stmt, 6);
-        const double asistieron = leerNumero(con.stmt, 7);
-        const double certificados = leerNumero(con.stmt, 8);
+        FilaEventoResumen f;
+        f.eventoId = leerEntero(con.stmt, 1);
+        f.evento = leerTexto(con.stmt, 2);
+        f.inicio = leerTexto(con.stmt, 3);
+        f.fin = leerTexto(con.stmt, 4);
+        f.charlas = leerEntero(con.stmt, 5);
+        f.inscritos = leerEntero(con.stmt, 6);
+        f.asistentes = leerEntero(con.stmt, 7);
 
-        if (filtros.minInscripciones > 0 && inscritos < filtros.minInscripciones)
-            continue;
-
-        const double asistencia = porcentaje(asistieron, inscritos);
-        const double certificacion = porcentaje(certificados, asistieron);
-
-        string sugerencia;
-        if (inscritos == 0.0)
-            sugerencia = "Sin demanda: revisar programación";
-        else if (asistencia >= 70.0 && certificacion >= 60.0)
-            sugerencia = "Repetir formato";
-        else if (asistencia >= 50.0)
-            sugerencia = "Mantener con ajustes";
-        else
-            sugerencia = "Revisar difusión u horario";
-
-        resultado.filas.push_back({
-            texto(nombre), texto(inicio), texto(fin),
-            texto(estadoEvento(inicio, fin, hoy)), numero(charlas),
-            numero(inscritos), numero(asistieron), numero(asistencia),
-            numero(certificados), texto(sugerencia)
-        });
-
-        totalCharlas += charlas;
-        totalInscritos += inscritos;
-        totalAsistieron += asistieron;
-        totalCertificados += certificados;
-        ++eventos;
+        filas.push_back(f);
     }
-
-    resultado.resumen = {
-        {"Eventos analizados", numero(static_cast<double>(eventos))},
-        {"Charlas", numero(totalCharlas)},
-        {"Inscripciones", numero(totalInscritos)},
-        {"Asistencia global", numero(porcentaje(totalAsistieron, totalInscritos))},
-        {"Certificados", numero(totalCertificados)},
-        {"Certificación sobre asistencia", numero(porcentaje(totalCertificados, totalAsistieron))}
-    };
-    return resultado;
+    return filas;
 }
 
-// ---------------------------------------------------------------------------
-// AVANZADO: trazabilidad de certificación
-// Rango aplicado a FechaEmision si hay certificado; si no, a Inscripciones.Fecha.
-// ---------------------------------------------------------------------------
-ResultadoReporte ReporteDatabase::trazabilidadCertificacion(const FiltrosReporte& filtros) const {
+// INTERMEDIO: certificados emitidos con asistente, evento y fecha de emisión.
+vector<FilaCertificado> ReporteDatabase::certificadosEmitidos(const FiltrosReporte& fl) const {
     Conexion con(connStr_);
 
+    vector<string> condiciones;
+    vector<wstring> valores;
+    agregarFiltroNumero(condiciones, valores, fl.eventoId, "e.Id = CAST(? AS INT)");
+    agregarFiltro(condiciones, valores, fl.desde, "CAST(ce.FechaEmision AS date) >= CAST(? AS DATE)");
+    agregarFiltro(condiciones, valores, fl.hasta, "CAST(ce.FechaEmision AS date) <= CAST(? AS DATE)");
+
     const string sql =
-        "SELECT i.Id, a.Nombre, a.Correo, e.Nombre, c.Titulo, i.Fecha, i.Asistio, "
-        "ce.Codigo, ce.FechaEmision "
-        "FROM Inscripciones AS i "
-        "INNER JOIN Asistentes AS a ON a.Id = i.AsistenteId "
-        "INNER JOIN Charlas AS c ON c.Id = i.CharlaId "
-        "INNER JOIN Eventos AS e ON e.Id = c.EventoId "
-        "LEFT JOIN Certificados AS ce ON ce.InscripcionId = i.Id "
-        "WHERE (? IS NULL OR e.Id = ?) "
-        "AND (? IS NULL OR CAST(COALESCE(ce.FechaEmision, i.Fecha) AS date) >= ?) "
-        "AND (? IS NULL OR CAST(COALESCE(ce.FechaEmision, i.Fecha) AS date) <= ?) "
-        "ORDER BY e.Nombre, c.Titulo, a.Nombre";
+        "SELECT ce.Id, a.Id, ISNULL(a.Nombre, ''), ISNULL(a.Correo, ''), e.Id, "
+        "ISNULL(e.Nombre, ''), ISNULL(c.Titulo, ''), ISNULL(ce.Codigo, ''), "
+        "CONVERT(VARCHAR(10), ce.FechaEmision, 23) "
+        "FROM Certificados AS ce "
+        "JOIN Inscripciones AS i ON i.Id = ce.InscripcionId "
+        "JOIN Asistentes AS a ON a.Id = i.AsistenteId "
+        "JOIN Charlas AS c ON c.Id = i.CharlaId "
+        "JOIN Eventos AS e ON e.Id = c.EventoId" +
+        clausulaWhere(condiciones) +
+        " ORDER BY ce.FechaEmision DESC, ce.Id DESC";
 
-    SQLINTEGER evento1 = filtros.eventoId, evento2 = filtros.eventoId;
-    SQLLEN indEvento1 = 0, indEvento2 = 0;
-    bindEnteroOpcional(con.stmt, 1, evento1, indEvento1);
-    bindEnteroOpcional(con.stmt, 2, evento2, indEvento2);
+    vector<SQLLEN> indicadores;
+    bindFiltros(con.stmt, valores, indicadores);
+    ejecutarConsulta(con.stmt, sql, "Error en el reporte de certificados emitidos.");
 
-    const wstring wDesde = aWide(filtros.desde);
-    const wstring wHasta = aWide(filtros.hasta);
-    SQLLEN indDesde1 = 0, indDesde2 = 0, indHasta1 = 0, indHasta2 = 0;
-    bindTextoOpcional(con.stmt, 3, wDesde, indDesde1, 10);
-    bindTextoOpcional(con.stmt, 4, wDesde, indDesde2, 10);
-    bindTextoOpcional(con.stmt, 5, wHasta, indHasta1, 10);
-    bindTextoOpcional(con.stmt, 6, wHasta, indHasta2, 10);
-
-    if (!SQL_SUCCEEDED(::ejecutar(con.stmt, sql)))
-        throw runtime_error("Error al generar el reporte de trazabilidad de certificación.");
-
-    ResultadoReporte resultado;
-    resultado.reporte = "avanzado";
-    resultado.titulo = "Trazabilidad de certificación";
-    resultado.finalidad = "Auditar pendientes de emisión y certificados sin asistencia registrada.";
-    resultado.generadoEn = ahoraISO();
-    resultado.columnas = {
-        {"asistente", "Asistente", "texto"},
-        {"correo", "Correo", "texto"},
-        {"evento", "Evento", "texto"},
-        {"charla", "Charla", "texto"},
-        {"fechaBase", "Fecha considerada", "texto"},
-        {"asistencia", "Asistencia", "texto"},
-        {"certificado", "Certificado", "texto"},
-        {"fechaEmision", "Fecha emisión", "texto"},
-        {"estado", "Estado", "texto"}
-    };
-
-    double emitidos = 0.0, pendientes = 0.0, sinAsistencia = 0.0, inconsistencias = 0.0;
-    size_t registros = 0;
-
+    vector<FilaCertificado> filas;
     while (true) {
         const SQLRETURN ret = SQLFetch(con.stmt);
-        if (ret == SQL_NO_DATA)
-            break;
+        if (ret == SQL_NO_DATA) break;
         if (!SQL_SUCCEEDED(ret))
-            throw runtime_error("Error al leer el reporte de trazabilidad de certificación.");
+            throw runtime_error("Error al leer el reporte de certificados emitidos.");
 
-        leerNumero(con.stmt, 1); // InscripciónId.
-        const string nombre = leerTexto(con.stmt, 2);
-        const string correo = leerTexto(con.stmt, 3);
-        const string evento = leerTexto(con.stmt, 4);
-        const string charla = leerTexto(con.stmt, 5);
-        const string fechaInscripcion = fechaCorta(leerTexto(con.stmt, 6));
-        const bool asistio = leerBooleano(con.stmt, 7);
-        const string codigo = leerTexto(con.stmt, 8);
-        const string fechaEmision = fechaCorta(leerTexto(con.stmt, 9));
+        FilaCertificado f;
+        f.id = leerEntero(con.stmt, 1);
+        f.asistenteId = leerEntero(con.stmt, 2);
+        f.asistente = leerTexto(con.stmt, 3);
+        f.correo = leerTexto(con.stmt, 4);
+        f.eventoId = leerEntero(con.stmt, 5);
+        f.evento = leerTexto(con.stmt, 6);
+        f.charla = leerTexto(con.stmt, 7);
+        f.codigo = leerTexto(con.stmt, 8);
+        f.fechaEmision = leerTexto(con.stmt, 9);
 
-        const bool tieneCertificado = !codigo.empty();
-        const string fechaBase = tieneCertificado ? fechaEmision : fechaInscripcion;
-
-        string estado;
-        if (tieneCertificado && asistio) {
-            estado = "Certificado";
-            ++emitidos;
-        } else if (tieneCertificado && !asistio) {
-            estado = "Inconsistente";
-            ++inconsistencias;
-        } else if (asistio) {
-            estado = "Pendiente de emisión";
-            ++pendientes;
-        } else {
-            estado = "Sin asistencia";
-            ++sinAsistencia;
-        }
-
-        if (filtros.soloPendientes && estado != "Pendiente de emisión")
-            continue;
-        if (filtros.soloInconsistencias && estado != "Inconsistente")
-            continue;
-
-        resultado.filas.push_back({
-            texto(nombre), texto(correo), texto(evento), texto(charla),
-            texto(fechaBase), texto(asistio ? "Sí" : "No"),
-            texto(tieneCertificado ? codigo : "—"),
-            texto(tieneCertificado ? fechaEmision : "—"), texto(estado)
-        });
-        ++registros;
+        filas.push_back(f);
     }
-
-    resultado.resumen = {
-        {"Registros analizados", numero(static_cast<double>(registros))},
-        {"Certificados emitidos", numero(emitidos)},
-        {"Pendientes de emisión", numero(pendientes)},
-        {"Sin asistencia", numero(sinAsistencia)},
-        {"Inconsistencias", numero(inconsistencias)},
-        {"Tasa de certificación", numero(porcentaje(emitidos, emitidos + pendientes + inconsistencias))}
-    };
-    return resultado;
+    return filas;
 }

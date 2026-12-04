@@ -181,6 +181,7 @@
     <ClInclude Include="InscripcionDatabase.h" />
     <ClInclude Include="Ponente.h" />
     <ClInclude Include="PonenteDatabase.h" />
+    <ClInclude Include="Reporte.h" />
     <ClInclude Include="ReporteDatabase.h" />
     <ClInclude Include="SqlUtf8.h" />
     <ClInclude Include="Usuario.h" />

@@ -1,4 +1,451 @@
-﻿  ApiEvento.cpp
+﻿  ApiAsistentes.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiAsistentes.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'ApiAsistentes.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiAsistentes.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(587,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(607,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+  Please define _WIN32_WINNT or _WIN32_WINDOWS appropriately. For example:
+  - add -D_WIN32_WINNT=0x0601 to the compiler command line; or
+  - add _WIN32_WINNT=0x0601 to your project's Preprocessor Definitions.
+  Assuming _WIN32_WINNT=0x0601 (i.e. Windows 7 target).
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1288,35): warning C4267: 'argument': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1790,32): warning C4267: 'return': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(180,33): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(199,48): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267: 'argument': conversion from 'size_t' to '_Ty', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         with
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         [
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:             _Ty=int
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         ]
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(302,94): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(450,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(461,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(479,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(490,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1092,53): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1103,45): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1363,47): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1370,135): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1431,111): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1360,25):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::internal_add_rule_object::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiAsistentes.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1401,23):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::get_recursive_child_methods::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         ]
+  (compiling source file 'ApiAsistentes.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiAsistentes.cpp(36,49):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiAsistentes::registrarRutas::<lambda_3>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiAsistentes::registrarRutas::<lambda_3>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiAsistentes.cpp(37,9):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiAsistentes::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiAsistentes::registrarRutas::<lambda_3>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiAsistentes::registrarRutas::<lambda_3>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         ]
+  (compiling source file 'ApiAsistentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         ]
+  (compiling source file 'ApiAsistentes.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiAsistentes.cpp(39,49):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiAsistentes::registrarRutas::<lambda_4>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiAsistentes::registrarRutas::<lambda_4>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiAsistentes.cpp(40,9):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiAsistentes::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiAsistentes::registrarRutas::<lambda_4>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiAsistentes::registrarRutas::<lambda_4>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         ]
+  (compiling source file 'ApiAsistentes.cpp')
+  
+  ApiCertificados.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCertificados.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'ApiCertificados.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCertificados.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(587,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(607,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+  Please define _WIN32_WINNT or _WIN32_WINDOWS appropriately. For example:
+  - add -D_WIN32_WINNT=0x0601 to the compiler command line; or
+  - add _WIN32_WINNT=0x0601 to your project's Preprocessor Definitions.
+  Assuming _WIN32_WINNT=0x0601 (i.e. Windows 7 target).
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1288,35): warning C4267: 'argument': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1790,32): warning C4267: 'return': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(180,33): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(199,48): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267: 'argument': conversion from 'size_t' to '_Ty', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         with
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         [
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:             _Ty=int
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         ]
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(302,94): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(450,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(461,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(479,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(490,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1092,53): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1103,45): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1363,47): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1370,135): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1431,111): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1360,25):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::internal_add_rule_object::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCertificados.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1401,23):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::get_recursive_child_methods::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         ]
+  (compiling source file 'ApiCertificados.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCertificados.cpp(48,51):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiCertificados::registrarRutas::<lambda_3>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiCertificados::registrarRutas::<lambda_3>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCertificados.cpp(49,9):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiCertificados::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiCertificados::registrarRutas::<lambda_3>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiCertificados::registrarRutas::<lambda_3>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         ]
+  (compiling source file 'ApiCertificados.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         ]
+  (compiling source file 'ApiCertificados.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCertificados.cpp(51,51):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiCertificados::registrarRutas::<lambda_4>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiCertificados::registrarRutas::<lambda_4>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCertificados.cpp(52,9):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiCertificados::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiCertificados::registrarRutas::<lambda_4>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiCertificados::registrarRutas::<lambda_4>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         ]
+  (compiling source file 'ApiCertificados.cpp')
+  
+  ApiCharlas.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCharlas.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'ApiCharlas.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCharlas.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(587,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(607,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+  Please define _WIN32_WINNT or _WIN32_WINDOWS appropriately. For example:
+  - add -D_WIN32_WINNT=0x0601 to the compiler command line; or
+  - add _WIN32_WINNT=0x0601 to your project's Preprocessor Definitions.
+  Assuming _WIN32_WINNT=0x0601 (i.e. Windows 7 target).
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1288,35): warning C4267: 'argument': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1790,32): warning C4267: 'return': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(180,33): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(199,48): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267: 'argument': conversion from 'size_t' to '_Ty', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         with
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         [
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:             _Ty=int
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         ]
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(302,94): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(450,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(461,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(479,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(490,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1092,53): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1103,45): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1363,47): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1370,135): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1431,111): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1360,25):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::internal_add_rule_object::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiCharlas.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1401,23):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::get_recursive_child_methods::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         ]
+  (compiling source file 'ApiCharlas.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCharlas.cpp(58,46):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiCharlas::registrarRutas::<lambda_3>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiCharlas::registrarRutas::<lambda_3>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCharlas.cpp(59,9):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiCharlas::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiCharlas::registrarRutas::<lambda_3>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiCharlas::registrarRutas::<lambda_3>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         ]
+  (compiling source file 'ApiCharlas.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         ]
+  (compiling source file 'ApiCharlas.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCharlas.cpp(61,46):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiCharlas::registrarRutas::<lambda_4>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiCharlas::registrarRutas::<lambda_4>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiCharlas.cpp(62,9):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiCharlas::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiCharlas::registrarRutas::<lambda_4>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiCharlas::registrarRutas::<lambda_4>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         ]
+  (compiling source file 'ApiCharlas.cpp')
+  
+  ApiEvento.cpp
 C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiEvento.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
   (compiling source file 'ApiEvento.cpp')
       C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiEvento.h(2,9):
@@ -68,7 +515,7 @@ C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'a
       C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
       the template instantiation context (the oldest one first) is
           C:\vcpkg\installed\x64-windows\include\crow\routing.h(1360,25):
-          see reference to function template instantiation 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
           with
           [
               F=crow::Router::internal_add_rule_object::<lambda_1>
@@ -79,7 +526,7 @@ C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'a
       C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
       the template instantiation context (the oldest one first) is
           C:\vcpkg\installed\x64-windows\include\crow\routing.h(1401,23):
-          see reference to function template instantiation 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
           with
           [
               F=crow::Router::get_recursive_child_methods::<lambda_1>
@@ -122,6 +569,453 @@ C:\vcpkg\installed\x64-windows\include\crow\parser.h(127,25): warning C4267: 'in
           while compiling class template member function 'bool crow::HTTPParser<crow::Connection<crow::SocketAdaptor,crow::Crow<crow::CORSHandler>,crow::CORSHandler>>::feed(const char *,int)'
               C:\vcpkg\installed\x64-windows\include\crow\http_connection.h(410,32):
               see the first reference to 'crow::HTTPParser<crow::Connection<crow::SocketAdaptor,crow::Crow<crow::CORSHandler>,crow::CORSHandler>>::feed' in 'crow::Connection<crow::SocketAdaptor,crow::Crow<crow::CORSHandler>,crow::CORSHandler>::do_read::<lambda_1>::operator ()'
+  
+  ApiEventosCrud.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiEventosCrud.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'ApiEventosCrud.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiEventosCrud.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(587,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(607,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+  Please define _WIN32_WINNT or _WIN32_WINDOWS appropriately. For example:
+  - add -D_WIN32_WINNT=0x0601 to the compiler command line; or
+  - add _WIN32_WINNT=0x0601 to your project's Preprocessor Definitions.
+  Assuming _WIN32_WINNT=0x0601 (i.e. Windows 7 target).
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1288,35): warning C4267: 'argument': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1790,32): warning C4267: 'return': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(180,33): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(199,48): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267: 'argument': conversion from 'size_t' to '_Ty', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         with
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         [
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:             _Ty=int
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         ]
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(302,94): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(450,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(461,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(479,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(490,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1092,53): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1103,45): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1363,47): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1370,135): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1431,111): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1360,25):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::internal_add_rule_object::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiEventosCrud.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1401,23):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::get_recursive_child_methods::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         ]
+  (compiling source file 'ApiEventosCrud.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiEventosCrud.cpp(32,46):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiEventosCrud::registrarRutas::<lambda_3>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiEventosCrud::registrarRutas::<lambda_3>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiEventosCrud.cpp(32,60):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiEventosCrud::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiEventosCrud::registrarRutas::<lambda_3>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiEventosCrud::registrarRutas::<lambda_3>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         ]
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         ]
+  (compiling source file 'ApiEventosCrud.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiEventosCrud.cpp(33,46):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiEventosCrud::registrarRutas::<lambda_4>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiEventosCrud::registrarRutas::<lambda_4>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiEventosCrud.cpp(33,60):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiEventosCrud::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiEventosCrud::registrarRutas::<lambda_4>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiEventosCrud::registrarRutas::<lambda_4>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         ]
+  (compiling source file 'ApiEventosCrud.cpp')
+  
+  ApiInscripciones.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiInscripciones.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'ApiInscripciones.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiInscripciones.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(587,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(607,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+  Please define _WIN32_WINNT or _WIN32_WINDOWS appropriately. For example:
+  - add -D_WIN32_WINNT=0x0601 to the compiler command line; or
+  - add _WIN32_WINNT=0x0601 to your project's Preprocessor Definitions.
+  Assuming _WIN32_WINNT=0x0601 (i.e. Windows 7 target).
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1288,35): warning C4267: 'argument': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1790,32): warning C4267: 'return': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(180,33): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(199,48): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267: 'argument': conversion from 'size_t' to '_Ty', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         with
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         [
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:             _Ty=int
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         ]
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(302,94): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(450,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(461,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(479,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(490,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1092,53): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1103,45): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1363,47): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1370,135): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1431,111): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1360,25):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::internal_add_rule_object::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiInscripciones.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1401,23):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::get_recursive_child_methods::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         ]
+  (compiling source file 'ApiInscripciones.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiInscripciones.cpp(46,52):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiInscripciones::registrarRutas::<lambda_3>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiInscripciones::registrarRutas::<lambda_3>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiInscripciones.cpp(47,9):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiInscripciones::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiInscripciones::registrarRutas::<lambda_3>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiInscripciones::registrarRutas::<lambda_3>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         ]
+  (compiling source file 'ApiInscripciones.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         ]
+  (compiling source file 'ApiInscripciones.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiInscripciones.cpp(49,52):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiInscripciones::registrarRutas::<lambda_4>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiInscripciones::registrarRutas::<lambda_4>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiInscripciones.cpp(50,9):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiInscripciones::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiInscripciones::registrarRutas::<lambda_4>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiInscripciones::registrarRutas::<lambda_4>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         ]
+  (compiling source file 'ApiInscripciones.cpp')
+  
+  ApiPonentes.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiPonentes.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'ApiPonentes.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiPonentes.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(587,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(607,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+  Please define _WIN32_WINNT or _WIN32_WINDOWS appropriately. For example:
+  - add -D_WIN32_WINNT=0x0601 to the compiler command line; or
+  - add _WIN32_WINNT=0x0601 to your project's Preprocessor Definitions.
+  Assuming _WIN32_WINNT=0x0601 (i.e. Windows 7 target).
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1288,35): warning C4267: 'argument': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1790,32): warning C4267: 'return': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(180,33): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(199,48): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267: 'argument': conversion from 'size_t' to '_Ty', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         with
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         [
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:             _Ty=int
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         ]
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(302,94): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(450,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(461,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(479,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(490,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1092,53): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1103,45): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1363,47): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1370,135): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1431,111): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1360,25):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::internal_add_rule_object::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiPonentes.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1401,23):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::get_recursive_child_methods::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         ]
+  (compiling source file 'ApiPonentes.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiPonentes.cpp(21,47):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiPonentes::registrarRutas::<lambda_3>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiPonentes::registrarRutas::<lambda_3>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiPonentes.cpp(21,61):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiPonentes::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiPonentes::registrarRutas::<lambda_3>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiPonentes::registrarRutas::<lambda_3>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         ]
+  (compiling source file 'ApiPonentes.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         ]
+  (compiling source file 'ApiPonentes.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiPonentes.cpp(22,47):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiPonentes::registrarRutas::<lambda_4>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiPonentes::registrarRutas::<lambda_4>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiPonentes.cpp(22,61):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiPonentes::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiPonentes::registrarRutas::<lambda_4>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiPonentes::registrarRutas::<lambda_4>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         ]
+  (compiling source file 'ApiPonentes.cpp')
   
   ApiReportes.cpp
 C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiReportes.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
@@ -193,7 +1087,7 @@ C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'a
       C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
       the template instantiation context (the oldest one first) is
           C:\vcpkg\installed\x64-windows\include\crow\routing.h(1360,25):
-          see reference to function template instantiation 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
           with
           [
               F=crow::Router::internal_add_rule_object::<lambda_1>
@@ -204,15 +1098,194 @@ C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'a
       C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
       the template instantiation context (the oldest one first) is
           C:\vcpkg\installed\x64-windows\include\crow\routing.h(1401,23):
-          see reference to function template instantiation 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
           with
           [
               F=crow::Router::get_recursive_child_methods::<lambda_1>
           ]
   
+  ApiUsuarios.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiUsuarios.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'ApiUsuarios.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiUsuarios.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(587,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\http_parser_merged.h(607,32): warning C4244: '=': conversion from '__int64' to 'unsigned long', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+  Please define _WIN32_WINNT or _WIN32_WINDOWS appropriately. For example:
+  - add -D_WIN32_WINNT=0x0601 to the compiler command line; or
+  - add _WIN32_WINNT=0x0601 to your project's Preprocessor Definitions.
+  Assuming _WIN32_WINNT=0x0601 (i.e. Windows 7 target).
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1288,35): warning C4267: 'argument': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\json.h(1790,32): warning C4267: 'return': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(180,33): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(199,48): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267: 'argument': conversion from 'size_t' to '_Ty', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         with
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         [
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:             _Ty=int
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(201,53): warning C4267:         ]
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(302,94): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(450,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(461,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(479,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\mustache.h(490,54): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1092,53): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1103,45): warning C4267: '+=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1363,47): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1370,135): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(1431,111): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1360,25):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::internal_add_rule_object::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'argument': conversion from 'uint64_t' to 'unsigned int', possible loss of data
+  (compiling source file 'ApiUsuarios.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
+      the template instantiation context (the oldest one first) is
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(1401,23):
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
+          with
+          [
+              F=crow::Router::get_recursive_child_methods::<lambda_1>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76): warning C4244:         ]
+  (compiling source file 'ApiUsuarios.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(216,76):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiUsuarios.cpp(43,47):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiUsuarios::registrarRutas::<lambda_4>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiUsuarios::registrarRutas::<lambda_4>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiUsuarios.cpp(44,9):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiUsuarios::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiUsuarios::registrarRutas::<lambda_4>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiUsuarios::registrarRutas::<lambda_4>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(219,54): warning C4244:         ]
+  (compiling source file 'ApiUsuarios.cpp')
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244: 'argument': conversion from '_Ty1' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:             _Ty1=__int64
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107): warning C4244:         ]
+  (compiling source file 'ApiUsuarios.cpp')
+      C:\vcpkg\installed\x64-windows\include\crow\middleware.h(230,107):
+      the template instantiation context (the oldest one first) is
+          C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiUsuarios.cpp(46,47):
+          see reference to function template instantiation or specialization 'void crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()<ApiUsuarios::registrarRutas::<lambda_5>>(Func &&)' being compiled
+          with
+          [
+              Func=ApiUsuarios::registrarRutas::<lambda_5>
+          ]
+              C:\Users\JOAQUIN\source\repos\Eventia\Eventia\ApiUsuarios.cpp(47,9):
+              see the first reference to 'crow::TaggedRule<crow::black_magic::single_tag_to_type<1>::type>::operator ()' in 'ApiUsuarios::registrarRutas'
+          C:\vcpkg\installed\x64-windows\include\crow\routing.h(727,25):
+          see reference to function template instantiation or specialization 'void crow::detail::wrapped_handler_call<ApiUsuarios::registrarRutas::<lambda_5>,_Ty>(crow::request &,crow::response &,const F &,_Ty &&)' being compiled
+          with
+          [
+              _Ty=crow::black_magic::single_tag_to_type<1>::type,
+              F=ApiUsuarios::registrarRutas::<lambda_5>
+          ]
+  
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244: 'argument': conversion from '_Ty' to 'int', possible loss of data
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         with
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         [
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:             _Ty=crow::black_magic::single_tag_to_type<1>::type
+C:\vcpkg\installed\x64-windows\include\crow\middleware.h(233,59): warning C4244:         ]
+  (compiling source file 'ApiUsuarios.cpp')
+  
+  AsistenteDatabase.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'AsistenteDatabase.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
   ReporteDatabase.cpp
 C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
   (compiling source file 'ReporteDatabase.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+  CertificadoDatabase.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'CertificadoDatabase.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+  CharlaDatabase.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'CharlaDatabase.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+  EventoDatabase.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'EventoDatabase.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+  InscripcionDatabase.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'InscripcionDatabase.cpp')
       C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9):
       '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
   
@@ -286,7 +1359,7 @@ C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'a
       C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
       the template instantiation context (the oldest one first) is
           C:\vcpkg\installed\x64-windows\include\crow\routing.h(1360,25):
-          see reference to function template instantiation 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::internal_add_rule_object::<lambda_1>>(F)' being compiled
           with
           [
               F=crow::Router::internal_add_rule_object::<lambda_1>
@@ -297,11 +1370,23 @@ C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23): warning C4244: 'a
       C:\vcpkg\installed\x64-windows\include\crow\routing.h(149,23):
       the template instantiation context (the oldest one first) is
           C:\vcpkg\installed\x64-windows\include\crow\routing.h(1401,23):
-          see reference to function template instantiation 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
+          see reference to function template instantiation or specialization 'void crow::BaseRule::foreach_method<crow::Router::get_recursive_child_methods::<lambda_1>>(F)' being compiled
           with
           [
               F=crow::Router::get_recursive_child_methods::<lambda_1>
           ]
+  
+  PonenteDatabase.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'PonenteDatabase.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
+  
+  UsuarioDatabase.cpp
+C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9): warning C4005: '_CRT_SECURE_NO_WARNINGS': macro redefinition
+  (compiling source file 'UsuarioDatabase.cpp')
+      C:\Users\JOAQUIN\source\repos\Eventia\Eventia\Conexion.h(2,9):
+      '_CRT_SECURE_NO_WARNINGS' previously declared on the command line
   
   Generating Code...
   Eventia.vcxproj -> C:\Users\JOAQUIN\source\repos\Eventia\x64\Debug\Eventia.exe

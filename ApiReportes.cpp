@@ -1,11 +1,19 @@
 #include "ApiReportes.h"
+#include <chrono>
+#include <ctime>
 #include <exception>
+#include <iomanip>
+#include <set>
+#include <sstream>
+#include <string>
+#include <vector>
 
 using namespace std;
 using json = nlohmann::json;
 
 namespace {
 
+    // Lee un parámetro de la URL; si no existe devuelve cadena vacía.
     string param(const crow::request& req, const string& nombre) {
         const char* valor = req.url_params.get(nombre);
         return valor ? string(valor) : string();
@@ -28,6 +36,7 @@ namespace {
         return valor == "1" || valor == "true" || valor == "True" || valor == "on";
     }
 
+    // Formato yyyy-mm-dd.
     bool esFechaValida(const string& valor) {
         if (valor.empty())
             return true;
@@ -42,6 +51,16 @@ namespace {
         return true;
     }
 
+    FiltrosReporte leerFiltros(const crow::request& req) {
+        FiltrosReporte filtros;
+        filtros.desde = param(req, "desde");
+        filtros.hasta = param(req, "hasta");
+        filtros.eventoId = paramEntero(req, "eventoId");
+        filtros.ponenteId = paramEntero(req, "ponenteId");
+        filtros.soloAsistieron = paramBooleano(req, "soloAsistieron");
+        return filtros;
+    }
+
     string validarFiltros(const FiltrosReporte& filtros) {
         if (!esFechaValida(filtros.desde))
             return "El filtro 'desde' debe tener formato YYYY-MM-DD.";
@@ -49,9 +68,55 @@ namespace {
             return "El filtro 'hasta' debe tener formato YYYY-MM-DD.";
         if (!filtros.desde.empty() && !filtros.hasta.empty() && filtros.desde > filtros.hasta)
             return "'desde' no puede ser posterior a 'hasta'.";
-        if (filtros.eventoId < 0 || filtros.ponenteId < 0 || filtros.minInscripciones < 0)
+        if (filtros.eventoId < 0 || filtros.ponenteId < 0)
             return "Los filtros numéricos no pueden ser negativos.";
         return "";
+    }
+
+    string ahoraISO() {
+        const auto ahora = chrono::system_clock::to_time_t(chrono::system_clock::now());
+        tm tiempo{};
+        localtime_s(&tiempo, &ahora);
+        ostringstream salida;
+        salida << put_time(&tiempo, "%Y-%m-%dT%H:%M:%S");
+        return salida.str();
+    }
+
+    json filtrosAJson(const FiltrosReporte& filtros) {
+        return {
+            {"desde", filtros.desde},
+            {"hasta", filtros.hasta},
+            {"eventoId", filtros.eventoId},
+            {"ponenteId", filtros.ponenteId},
+            {"soloAsistieron", filtros.soloAsistieron}
+        };
+    }
+
+    json columna(const string& clave, const string& titulo, const string& tipo) {
+        return json{ {"clave", clave}, {"titulo", titulo}, {"tipo", tipo} };
+    }
+
+    json indicador(const string& etiqueta, const json& valor) {
+        return json{ {"etiqueta", etiqueta}, {"valor", valor} };
+    }
+
+    double porcentaje(int parte, int total) {
+        return total > 0 ? parte * 100.0 / total : 0.0;
+    }
+
+    json respuestaReporte(const string& id, const string& titulo, const string& finalidad,
+        const json& columnas, const json& filas, const json& resumen,
+        const FiltrosReporte& filtros) {
+        return {
+            {"reporte", id},
+            {"titulo", titulo},
+            {"finalidad", finalidad},
+            {"filtrosAplicados", filtrosAJson(filtros)},
+            {"generadoEn", ahoraISO()},
+            {"columnas", columnas},
+            {"filas", filas},
+            {"resumen", resumen}
+        };
     }
 
 } // namespace
@@ -72,111 +137,188 @@ void ApiReportes::registrarRutas(crow::App<crow::CORSHandler>& app) {
 crow::response ApiReportes::catalogo() {
     try {
         json lista = json::array();
-        for (const auto& info : db_.catalogo()) {
-            lista.push_back({
-                {"id", info.id},
-                {"nivel", info.nivel},
-                {"titulo", info.titulo},
-                {"finalidad", info.finalidad},
-                {"descripcion", info.descripcion}
-            });
-        }
+        lista.push_back({
+            {"id", "inscripciones"}, {"nivel", "Básico"}, {"titulo", "Inscripciones registradas"},
+            {"finalidad", "Revisar las inscripciones por evento, fecha y estado de asistencia."},
+            {"descripcion", "Filtra por evento, rango de fechas y asistencia."}
+        });
+        lista.push_back({
+            {"id", "eventos"}, {"nivel", "Intermedio"}, {"titulo", "Resumen por evento"},
+            {"finalidad", "Ver la participación global de cada evento y su porcentaje de asistencia."},
+            {"descripcion", "Filtra por evento y rango de fechas."}
+        });
+        lista.push_back({
+            {"id", "certificados"}, {"nivel", "Intermedio"}, {"titulo", "Certificados emitidos"},
+            {"finalidad", "Consultar los certificados emitidos con su asistente, evento y fecha."},
+            {"descripcion", "Filtra por evento y rango de fechas de emisión."}
+        });
         return respuestaJson(200, lista);
     }
     catch (const exception& e) {
-        return respuestaJson(500, {{"error", e.what()}});
+        return respuestaJson(500, { {"error", e.what()} });
     }
 }
 
-// GET /reportes/{basico|intermedio|avanzado}?desde=&hasta=&eventoId=&...
-crow::response ApiReportes::generar(const crow::request& req, const string& id) {
-    if (id != "basico" && id != "intermedio" && id != "avanzado")
-        return respuestaJson(404, {{"error", "Reporte no encontrado."}});
-
-    FiltrosReporte filtros;
-    filtros.desde = param(req, "desde");
-    filtros.hasta = param(req, "hasta");
-    filtros.eventoId = paramEntero(req, "eventoId");
-    filtros.ponenteId = paramEntero(req, "ponenteId");
-    filtros.minInscripciones = paramEntero(req, "minInscripciones");
-    filtros.soloPendientes = paramBooleano(req, "soloPendientes");
-    filtros.soloInconsistencias = paramBooleano(req, "soloInconsistencias");
-
-    const string error = validarFiltros(filtros);
-    if (!error.empty())
-        return respuestaJson(400, {{"error", error}});
-
+// BÁSICO: GET /reportes/inscripciones?eventoId=&desde=&hasta=&soloAsistieron=
+crow::response ApiReportes::reporteInscripciones(const crow::request& req) {
     try {
-        const ResultadoReporte resultado = db_.ejecutar(id, filtros);
-        return respuestaJson(200, resultadoAJson(resultado, filtros));
+        FiltrosReporte f = leerFiltros(req);
+        const string error = validarFiltros(f);
+        if (!error.empty()) return respuestaJson(400, { {"error", error} });
+
+        const auto filasDb = db_.inscripciones(f);
+
+        json filas = json::array();
+        int asistieron = 0;
+
+        for (const auto& x : filasDb) {
+            filas.push_back({
+                {"asistente", x.asistente}, {"evento", x.evento}, {"charla", x.charla},
+                {"fecha", x.fecha}, {"asistio", x.asistio ? "Sí" : "No"}
+            });
+            if (x.asistio) ++asistieron;
+        }
+
+        const int total = static_cast<int>(filasDb.size());
+
+        json columnas = json::array({
+            columna("asistente", "Asistente", "texto"),
+            columna("evento", "Evento", "texto"),
+            columna("charla", "Charla", "texto"),
+            columna("fecha", "Fecha", "texto"),
+            columna("asistio", "Asistió", "texto")
+            });
+
+        json resumen = json::array({
+            indicador("Inscripciones", total),
+            indicador("Asistieron", asistieron),
+            indicador("No asistieron", total - asistieron),
+            indicador("Asistencia global", porcentaje(asistieron, total))
+            });
+
+        return respuestaJson(200, respuestaReporte("inscripciones", "Inscripciones registradas",
+            "Revisar las inscripciones por evento, fecha y estado de asistencia.",
+            columnas, filas, resumen, f));
     }
     catch (const exception& e) {
-        return respuestaJson(500, {{"error", e.what()}});
+        return respuestaJson(500, { {"error", e.what()} });
     }
 }
 
-json ApiReportes::valorAJson(const ValorReporte& valor) {
-    if (valor.esNumero)
-        return json(valor.numero);
-    return json(valor.texto);
+// INTERMEDIO: GET /reportes/eventos?eventoId=&desde=&hasta=
+crow::response ApiReportes::reporteEventos(const crow::request& req) {
+    try {
+        FiltrosReporte f = leerFiltros(req);
+        const string error = validarFiltros(f);
+        if (!error.empty()) return respuestaJson(400, { {"error", error} });
+
+        const auto filasDb = db_.resumenEventos(f);
+
+        json filas = json::array();
+        int totalCharlas = 0, totalInscritos = 0, totalAsistentes = 0;
+
+        for (const auto& x : filasDb) {
+            filas.push_back({
+                {"evento", x.evento}, {"inicio", x.inicio}, {"fin", x.fin},
+                {"charlas", x.charlas}, {"inscritos", x.inscritos},
+                {"asistentes", x.asistentes},
+                {"asistencia", porcentaje(x.asistentes, x.inscritos)}
+            });
+
+            totalCharlas += x.charlas;
+            totalInscritos += x.inscritos;
+            totalAsistentes += x.asistentes;
+        }
+
+        json columnas = json::array({
+            columna("evento", "Evento", "texto"),
+            columna("inicio", "Inicio", "texto"),
+            columna("fin", "Fin", "texto"),
+            columna("charlas", "Charlas", "numero"),
+            columna("inscritos", "Inscritos", "numero"),
+            columna("asistentes", "Asistentes", "numero"),
+            columna("asistencia", "Asistencia %", "porcentaje")
+            });
+
+        json resumen = json::array({
+            indicador("Eventos", static_cast<int>(filasDb.size())),
+            indicador("Charlas", totalCharlas),
+            indicador("Inscripciones", totalInscritos),
+            indicador("Asistentes", totalAsistentes),
+            indicador("Asistencia global", porcentaje(totalAsistentes, totalInscritos))
+            });
+
+        return respuestaJson(200, respuestaReporte("eventos", "Resumen por evento",
+            "Ver la participación global de cada evento y su porcentaje de asistencia.",
+            columnas, filas, resumen, f));
+    }
+    catch (const exception& e) {
+        return respuestaJson(500, { {"error", e.what()} });
+    }
 }
 
-json ApiReportes::filtrosAJson(const FiltrosReporte& filtros) {
-    return {
-        {"desde", filtros.desde},
-        {"hasta", filtros.hasta},
-        {"eventoId", filtros.eventoId},
-        {"ponenteId", filtros.ponenteId},
-        {"minInscripciones", filtros.minInscripciones},
-        {"soloPendientes", filtros.soloPendientes},
-        {"soloInconsistencias", filtros.soloInconsistencias}
-    };
+// INTERMEDIO: GET /reportes/certificados?eventoId=&desde=&hasta=
+crow::response ApiReportes::reporteCertificados(const crow::request& req) {
+    try {
+        FiltrosReporte f = leerFiltros(req);
+        const string error = validarFiltros(f);
+        if (!error.empty()) return respuestaJson(400, { {"error", error} });
+
+        const auto filasDb = db_.certificadosEmitidos(f);
+
+        json filas = json::array();
+        set<int> asistentes, eventos;
+        string ultimaEmision;
+
+        for (const auto& x : filasDb) {
+            filas.push_back({
+                {"asistente", x.asistente}, {"correo", x.correo}, {"evento", x.evento},
+                {"charla", x.charla}, {"codigo", x.codigo.empty() ? "—" : x.codigo},
+                {"fechaEmision", x.fechaEmision.empty() ? "—" : x.fechaEmision}
+            });
+
+            asistentes.insert(x.asistenteId);
+            eventos.insert(x.eventoId);
+            if (x.fechaEmision > ultimaEmision)
+                ultimaEmision = x.fechaEmision;
+        }
+
+        json columnas = json::array({
+            columna("asistente", "Asistente", "texto"),
+            columna("correo", "Correo", "texto"),
+            columna("evento", "Evento", "texto"),
+            columna("charla", "Charla", "texto"),
+            columna("codigo", "Código", "texto"),
+            columna("fechaEmision", "Fecha emisión", "texto")
+            });
+
+        json resumen = json::array({
+            indicador("Certificados", static_cast<int>(filasDb.size())),
+            indicador("Asistentes", static_cast<int>(asistentes.size())),
+            indicador("Eventos", static_cast<int>(eventos.size())),
+            indicador("Última emisión", ultimaEmision.empty() ? "—" : ultimaEmision)
+            });
+
+        return respuestaJson(200, respuestaReporte("certificados", "Certificados emitidos",
+            "Consultar los certificados emitidos con su asistente, evento y fecha.",
+            columnas, filas, resumen, f));
+    }
+    catch (const exception& e) {
+        return respuestaJson(500, { {"error", e.what()} });
+    }
 }
 
-json ApiReportes::resultadoAJson(const ResultadoReporte& resultado,
-                                 const FiltrosReporte& filtros) {
-    json columnas = json::array();
-    for (const auto& columna : resultado.columnas) {
-        columnas.push_back({
-            {"clave", columna.clave},
-            {"titulo", columna.titulo},
-            {"tipo", columna.tipo}
-        });
-    }
-
-    json filas = json::array();
-    for (const auto& fila : resultado.filas) {
-        json objeto = json::object();
-        for (size_t i = 0; i < resultado.columnas.size() && i < fila.size(); ++i)
-            objeto[resultado.columnas[i].clave] = valorAJson(fila[i]);
-        filas.push_back(objeto);
-    }
-
-    json resumen = json::array();
-    for (const auto& item : resultado.resumen) {
-        resumen.push_back({
-            {"etiqueta", item.first},
-            {"valor", valorAJson(item.second)}
-        });
-    }
-
-    return {
-        {"reporte", resultado.reporte},
-        {"titulo", resultado.titulo},
-        {"finalidad", resultado.finalidad},
-        {"filtrosAplicados", filtrosAJson(filtros)},
-        {"generadoEn", resultado.generadoEn},
-        {"columnas", columnas},
-        {"filas", filas},
-        {"resumen", resumen}
-    };
+// GET /reportes/{inscripciones|eventos|certificados}
+crow::response ApiReportes::generar(const crow::request& req, const string& id) {
+    if (id == "inscripciones") return reporteInscripciones(req);
+    if (id == "eventos") return reporteEventos(req);
+    if (id == "certificados") return reporteCertificados(req);
+    return respuestaJson(404, { {"error", "Reporte no encontrado."} });
 }
 
 crow::response ApiReportes::respuestaJson(int status, const json& body) {
-    crow::response res(
-        status,
-        body.dump(-1, ' ', false, json::error_handler_t::replace)
-    );
+    crow::response res(status,
+        body.dump(-1, ' ', false, json::error_handler_t::replace));
     res.set_header("Content-Type", "application/json; charset=utf-8");
     return res;
 }

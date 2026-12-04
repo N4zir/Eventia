@@ -137,6 +137,9 @@
     <ClInclude Include="PonenteDatabase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Reporte.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="ReporteDatabase.h">
       <Filter>Header Files</Filter>
     </ClInclude>

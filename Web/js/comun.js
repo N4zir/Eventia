@@ -107,20 +107,94 @@ function montarLayout(paginaActiva, tituloBusqueda = "Buscar en la tabla...") {
         { id: "usuarios", texto: "Usuarios", href: "usuarios.html", icono: "bi-shield-lock", grupo: "Administración" }
     ];
 
+    // Reportes disponibles en el submenú del sidebar.
+    const SUBMENU_REPORTES = [
+        { id: "inscripciones", texto: "Inscripciones", href: "reportes/inscripciones.html", icono: "bi-ticket-perforated" },
+        { id: "eventos", texto: "Resumen por evento", href: "reportes/eventos.html", icono: "bi-calendar2-check" },
+        { id: "certificados", texto: "Certificados", href: "reportes/certificados.html", icono: "bi-patch-check" }
+    ];
+
+    // Detecta si la página abierta es una de las páginas individuales de reportes.
+    const rutaActual = location.pathname.replace(/\\/g, "/").toLowerCase();
+    const reporteDetalle = (rutaActual.match(/\/reportes\/([a-z]+)\.html$/) || [])[1] || "";
+    const enReportes = paginaActiva === "reportes";
+    let menuReportesAbierto = enReportes;
+    try {
+        if (localStorage.getItem("eventia_menu_reportes") === "1") menuReportesAbierto = true;
+    } catch { /* almacenamiento no disponible */ }
+
     const sidebar = document.getElementById("sidebar");
     if (sidebar) {
-        let grupoActual = "";
-        const nav = enlaces.map(enlace => {
-            let encabezado = "";
-            if (enlace.grupo !== grupoActual) {
-                grupoActual = enlace.grupo;
-                encabezado = `<p class="nav-section">${esc(grupoActual)}</p>`;
+        const slug = texto => String(texto || "")
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+        // Agrupa los enlaces para poder plegar cada bloque del menú.
+        const grupos = [];
+        enlaces.forEach(enlace => {
+            let grupo = grupos.find(g => g.nombre === enlace.grupo);
+            if (!grupo) {
+                grupo = { nombre: enlace.grupo, enlaces: [] };
+                grupos.push(grupo);
             }
+            grupo.enlaces.push(enlace);
+        });
+
+        const htmlEnlace = enlace => {
+            // Reportes se despliega para mostrar los tres reportes disponibles.
+            if (enlace.id === "reportes") {
+                const clasePadre = [
+                    "nav-link-custom", "nav-parent",
+                    enReportes && !reporteDetalle ? "active" : "",
+                    reporteDetalle ? "section-active" : ""
+                ].filter(Boolean).join(" ");
+                const submenu = SUBMENU_REPORTES.map(r => `
+                    <a href="${r.href}" class="nav-sublink${reporteDetalle === r.id ? " active" : ""}">
+                        <i class="bi ${r.icono}"></i> ${esc(r.texto)}
+                    </a>`).join("");
+                return `
+                    <button type="button" class="${clasePadre}" id="btnSubmenuReportes"
+                            aria-expanded="${menuReportesAbierto}" aria-controls="submenuReportes">
+                        <i class="bi ${enlace.icono}"></i>
+                        <span class="nav-parent-texto">${esc(enlace.texto)}</span>
+                        <i class="bi bi-chevron-down nav-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="nav-submenu" id="submenuReportes"${menuReportesAbierto ? "" : " hidden"}>
+                        <a href="reportes.html" class="nav-sublink${enReportes && !reporteDetalle ? " active" : ""}">
+                            <i class="bi bi-collection"></i> Catálogo de reportes
+                        </a>
+                        ${submenu}
+                    </div>`;
+            }
+
             const clase = `nav-link-custom ${enlace.id === paginaActiva ? "active" : ""}`;
             const actual = enlace.id === paginaActiva ? ' aria-current="page"' : "";
             const href = enlace.pendiente ? "#" : enlace.href;
             const disabled = enlace.pendiente ? 'aria-disabled="true" title="Módulo pendiente de integración" onclick="event.preventDefault(); return false;"' : "";
-            return `${encabezado}<a href="${href}" class="${clase}"${actual} ${disabled}><i class="bi ${enlace.icono}"></i> ${esc(enlace.texto)}</a>`;
+            return `<a href="${href}" class="${clase}"${actual} ${disabled}><i class="bi ${enlace.icono}"></i> ${esc(enlace.texto)}</a>`;
+        };
+
+        const nav = grupos.map(grupo => {
+            const clave = `eventia_grupo_${slug(grupo.nombre)}`;
+            const idCuerpo = `grupo-${slug(grupo.nombre)}`;
+            const contieneActiva = grupo.enlaces.some(enlace => enlace.id === paginaActiva);
+
+            let abierto = true;
+            try {
+                const guardado = localStorage.getItem(clave);
+                if (guardado === "0" || guardado === "1") abierto = guardado === "1";
+            } catch { /* almacenamiento no disponible */ }
+            if (contieneActiva) abierto = true;
+
+            return `
+                <button type="button" class="nav-section nav-section-toggle${contieneActiva ? " section-active" : ""}"
+                        data-grupo="${clave}" aria-expanded="${abierto}" aria-controls="${idCuerpo}">
+                    <span>${esc(grupo.nombre)}</span>
+                    <i class="bi bi-chevron-down nav-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="nav-group" id="${idCuerpo}"${abierto ? "" : " hidden"}>
+                    ${grupo.enlaces.map(htmlEnlace).join("")}
+                </div>`;
         }).join("");
 
         sidebar.innerHTML = `
@@ -135,6 +209,44 @@ function montarLayout(paginaActiva, tituloBusqueda = "Buscar en la tabla...") {
             </div>`;
     }
 
+    // Despliega u oculta cada bloque del menú (Principal, Programa, ...).
+    document.querySelectorAll(".nav-section-toggle").forEach(boton => {
+        const cuerpo = document.getElementById(boton.getAttribute("aria-controls"));
+        if (!cuerpo) return;
+        const pintarGrupo = abierto => {
+            cuerpo.toggleAttribute("hidden", !abierto);
+            boton.setAttribute("aria-expanded", String(abierto));
+            boton.classList.toggle("is-open", abierto);
+        };
+        pintarGrupo(!cuerpo.hasAttribute("hidden"));
+        boton.addEventListener("click", () => {
+            const abierto = cuerpo.hasAttribute("hidden");
+            pintarGrupo(abierto);
+            try {
+                localStorage.setItem(boton.dataset.grupo, abierto ? "1" : "0");
+            } catch { /* almacenamiento no disponible */ }
+        });
+    });
+
+    // Despliega u oculta el submenú de reportes en el sidebar.
+    const btnSubmenuReportes = document.getElementById("btnSubmenuReportes");
+    const submenuReportes = document.getElementById("submenuReportes");
+    if (btnSubmenuReportes && submenuReportes) {
+        const pintarSubmenu = abierto => {
+            submenuReportes.toggleAttribute("hidden", !abierto);
+            btnSubmenuReportes.setAttribute("aria-expanded", String(abierto));
+            btnSubmenuReportes.classList.toggle("is-open", abierto);
+        };
+        pintarSubmenu(!submenuReportes.hasAttribute("hidden"));
+        btnSubmenuReportes.addEventListener("click", () => {
+            const abierto = submenuReportes.hasAttribute("hidden");
+            pintarSubmenu(abierto);
+            try {
+                localStorage.setItem("eventia_menu_reportes", abierto ? "1" : "0");
+            } catch { /* almacenamiento no disponible */ }
+        });
+    }
+
     const topbar = document.getElementById("topbar");
     if (topbar) {
         topbar.innerHTML = `
@@ -146,6 +258,7 @@ function montarLayout(paginaActiva, tituloBusqueda = "Buscar en la tabla...") {
                 <input type="search" id="buscador" placeholder="${esc(tituloBusqueda)}" aria-label="Buscar en la tabla">
             </div>
             <div class="topbar-actions ms-auto">
+                <button type="button" class="btn-tema" data-tema-toggle aria-pressed="false" aria-label="Activar modo oscuro" title="Activar modo oscuro"><i class="bi bi-moon-stars"></i></button>
                 <span class="bell" aria-hidden="true"><i class="bi bi-bell"></i></span>
                 <div class="user-chip">
                     <div class="avatar" id="avatarUsuario">${esc(inicialesUsuario(sesion))}</div>
@@ -179,6 +292,10 @@ function montarLayout(paginaActiva, tituloBusqueda = "Buscar en la tabla...") {
 
     const buscador = document.getElementById("buscador");
     if (buscador) buscador.addEventListener("input", aplicarBusqueda);
+
+    // Conecta el botón de tema recién creado en la barra superior.
+    if (window.Tema) Tema.montar();
+
     return sesion;
 }
 
